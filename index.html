@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fabric DP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1f4b%22/%3E%3Cpath d=%22M16 44l16-26 16 26z%22 fill=%22%23e0115f%22/%3E%3C/svg%3E">
+<title>Fabric DP-700 y DP-600</title>
+<meta name="claude:search" content="Entrenador de estudio responsive para las certificaciones de Microsoft Fabric DP-700 (Data Engineer) y DP-600 (Analytics Engineer). Tiene fichas de conceptos por dominio, un resumen de la sesión 1 y un juego de preguntas con modos de entrenamiento, contrarreloj, supervivencia y simulacro. Muestra la racha, la experiencia y la precisión por dominio, y guarda el avance en el navegador. Funciona como un quiz o una app de flashcards optimizada para el celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: estudio retador, con energía de juego pero ordenado
+   IDEA un tablero de examen de laboratorio: banda azul Oxford, tarjetas blancas, el resultado en magenta
+   PICTURE la tarjeta de pregunta grande con su temporizador, combo y vidas; en inicio, un anillo de dominio por examen
+   COLOUR azul oxford #0b1f4b, blanco, magenta #e0115f para lo que importa, verde y rojo solo para acierto/error
+   TYPE Red Hat Display 700/900 + Red Hat Text
+   LAYOUT laptop: banda con título y anillos, debajo modos y dominios en columnas; teléfono: una columna, la pregunta llena la pantalla */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--band:light-dark(#0b1f4b,#0b1f4b);--card:light-dark(#fff,#101b3d);--ink:light-dark(#0d1530,#e8ecf8);--mut:light-dark(#4d5878,#a3adc9);--line:light-dark(#d5dbe9,#243259);--mag:#e0115f;--ok:light-dark(#0e8a4f,#3ccf86);--bad:light-dark(#c2272d,#ff6b6b);--soft:light-dark(#f6f7fb,#0c1634)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 0 0}
+.top .row{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:900}
+.top p{margin:6px 0 0;color:#c7d0ea;max-width:52ch}
+.nav{display:flex;gap:6px;margin-top:16px;padding:8px 0 12px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0}
+.nav::-webkit-scrollbar{display:none}
+.navbar{position:sticky;top:0;z-index:10;background:var(--band)}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.on{background:var(--mag)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:8px 14px;min-width:88px}
+.stat b{display:block;font:900 24px/1.1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:#c7d0ea}
+body.inquiz .top .row{display:none}body.inquiz .nav{margin-top:0}
+@media(max-width:600px){.top h1{font-size:27px}.top p{font-size:15px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}.stat{min-width:0;padding:8px 10px}.stat b{font-size:20px}.stat span{font-size:12.5px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div><h1>Microsoft Fabric · DP-700 y DP-600</h1>
+      <p>Fichas, la sesión 1 sintetizada y <span id="nQ">74</span> preguntas tipo examen para jugar desde el celular.</p></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sNivel">1</b><span>Nivel</span></div>
+        <div class="stat"><b id="sXp">0</b><span>XP</span></div>
+        <div class="stat"><b id="sRacha">0</b><span>Días de racha</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar"><div class="wrap">
+    <nav class="nav" id="nav">
+      <a href="#jugar" data-v="jugar">Jugar</a>
+      <a href="#fichas" data-v="fichas">Fichas</a>
+      <a href="#sesion1" data-v="sesion1">Sesión 1</a>
+      <a href="#temario" data-v="temario">Temario</a>
+    </nav>
+  </div></div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.view[hidden]{display:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:20px}
+.mut{color:var(--mut)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700}
+.seg .lg{display:inline}.seg .sm{display:none}
+@media(max-width:600px){#exSel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#exSel button{padding:10px 6px}.seg .lg{display:none}.seg .sm{display:inline}}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.mode{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px;min-height:150px}
+@media(min-width:1000px){#modes{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode{min-height:0;padding:14px;gap:4px}.mode b{font-size:17px}.mode .mut{font-size:13.5px;line-height:1.35}.mode:first-child{grid-column:1/-1}}
+.mode:hover{border-color:var(--mag)}
+.mode b{font:700 20px/1.1 "Red Hat Display",sans-serif}
+.mode i{font-style:normal;color:var(--mag);font-weight:700;font-size:14px}
+.sec{font:700 22px/1.1 "Red Hat Display",sans-serif;margin:26px 0 12px}
+.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dom:first-of-type{border-top:0}
+.dom .bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.dom .bar i{display:block;height:100%;background:var(--mag)}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);white-space:nowrap}
+.btn{border:0;background:var(--mag);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-jugar">
+  <div class="seg" role="group" aria-label="Examen" id="exSel">
+    <button data-ex="700" aria-pressed="true"><span class="lg">DP-700 Data Engineer</span><span class="sm">DP-700</span></button>
+    <button data-ex="600" aria-pressed="false"><span class="lg">DP-600 Analytics Engineer</span><span class="sm">DP-600</span></button>
+    <button data-ex="all" aria-pressed="false">Ambos</button>
+  </div>
+  <div class="grid" id="modes">
+    <button class="mode" data-m="train"><i>Sin presión</i><b>Entrenamiento</b><span class="mut">10 preguntas, con la explicación después de cada respuesta.</span></button>
+    <button class="mode" data-m="clock"><i>90 segundos</i><b>Contrarreloj</b><span class="mut">Responde todas las que puedas. El combo multiplica tus puntos.</span></button>
+    <button class="mode" data-m="surv"><i>3 vidas</i><b>Supervivencia</b><span class="mut">Sin límite de preguntas: dura hasta que falles tres veces.</span></button>
+    <button class="mode" data-m="exam"><i>30 preguntas · 45 min</i><b>Simulacro</b><span class="mut">Puntaje sobre 1000; apruebas con 700, como en el examen real.</span></button>
+    <button class="mode" data-m="errors"><i id="errCount">0 pendientes</i><b>Repasar errores</b><span class="mut">Solo las preguntas que fallaste. Cada una sale de la lista cuando la aciertas.</span></button>
+  </div>
+  <h2 class="sec">Tu dominio por tema</h2>
+  <div class="grid">
+    <div class="card"><h3>DP-700</h3><div id="dom700"></div></div>
+    <div class="card"><h3>DP-600</h3><div id="dom600"></div></div>
+  </div>
+  <p class="mut" style="font-size:14px;margin-top:14px">El avance se guarda en este navegador. Toca un tema para entrenar solo ese dominio.</p>
+</section>
+
+<style>
+.qwrap{max-width:760px;margin:0 auto}
+.hud{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.hud .l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.timer{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;background:var(--mag);transition:width .25s linear}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.qcard h2{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin:10px 0 18px;line-height:1.25;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:13px 14px;min-height:52px;font-size:16px;line-height:1.35}
+.opt kbd{font:700 14px "Red Hat Display",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:28px;height:28px;display:inline-grid;place-items:center;flex:none}
+.opt:hover:not(:disabled){border-color:var(--mag)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:4px solid var(--ok)}
+.exp.bad{border-left-color:var(--bad)}
+.exp b{display:block;font-family:"Red Hat Display",sans-serif;font-size:17px}
+.next{display:flex;justify-content:flex-end;margin-top:14px;gap:10px}
+@media(max-width:600px){.qcard .next{position:sticky;bottom:0;margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 22px 22px}.qcard .next .btn{flex:1}.qcard h2{font-size:19px;margin:4px 0 14px}.opt{padding:12px;font-size:15.5px}.hud{margin-bottom:8px}main{padding-top:14px}}
+@media(max-height:500px) and (orientation:landscape){.top{padding-top:10px}.top p,.stats{display:none}.top h1{font-size:22px}.opts{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.opts{grid-template-columns:1fr 1fr}.opt{min-height:72px}}
+.combo{font:900 20px "Red Hat Display",sans-serif;color:var(--mag)}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.lives{letter-spacing:2px;color:var(--mag);font-size:20px}
+.res{text-align:center}
+.res .big{font:900 clamp(56px,12vw,88px)/1 "Red Hat Display",sans-serif;color:var(--mag);margin:10px 0}
+.res .pass{font:700 20px "Red Hat Display",sans-serif}
+.rows{display:grid;gap:8px;text-align:left;margin:18px 0}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+</style>
+<section class="view" id="v-quiz" hidden>
+  <div class="qwrap">
+    <div class="hud"><div class="l"><span class="tag" id="qMode"></span><span class="tag" id="qDom"></span></div><div class="l"><span id="qLives" class="lives"></span><span class="combo" id="qCombo"></span><b id="qScore"></b></div></div>
+    <div class="timer" id="qTimer"><i></i></div>
+    <div id="qBody"></div>
+  </div>
+</section>
+
+<style>
+.fl-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.flash{flex:0 0 min(86%,380px);scroll-snap-align:center;perspective:1000px;min-height:260px;border:0;background:none;padding:0;text-align:left}
+.flash .in{position:relative;height:100%;min-height:260px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.flash .f{background:var(--band);color:#fff}
+.flash .f h3{font-size:26px}
+.flash .b{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg);font-size:15.5px;overflow:auto}
+.flash small{font-size:13px;opacity:.8}
+.flnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:6px}
+</style>
+<section class="view" id="v-fichas" hidden>
+  <div class="seg" role="group" aria-label="Filtro de fichas" id="flSel"></div>
+  <p class="mut" style="margin-top:0">Toca una ficha para voltearla. Desliza o usa las flechas para pasar.</p>
+  <div class="fl-row" id="flRow" tabindex="0" aria-label="Fichas"></div>
+  <div class="flnav"><button class="btn ghost" id="flPrev">‹ Anterior</button><span class="mut" id="flPos"></span><button class="btn ghost" id="flNext">Siguiente ›</button></div>
+</section>
+
+<style>
+.s1{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.s1 .card ul{margin:8px 0 0;padding-left:18px}.s1 .card li{margin:5px 0}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:16px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.flow span{background:var(--band);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.flow em{color:var(--mag);font-style:normal;font-weight:900}
+</style>
+<section class="view" id="v-sesion1" hidden>
+  <h2 style="font-size:clamp(28px,4.5vw,40px)">Sesión 1: implementar y administrar una solución de análisis</h2>
+  <p class="mut">DP-700 · NextGen Data Aspirants Community. Este dominio vale entre el 30 y el 35 % del examen.</p>
+  <div class="note">No pude leer la transcripción del video desde aquí: YouTube no permite descargarla. Esta síntesis sigue el temario oficial que cubre la sesión 1. Al final hay un botón para practicar solo este dominio.</div>
+  <div class="flow"><span>Workspace</span><em>→</em><span>Ciclo de vida (Git + pipelines)</span><em>→</em><span>Seguridad y gobierno</span><em>→</em><span>Orquestación</span></div>
+  <div class="s1" style="margin-top:14px">
+    <div class="card"><h3>1. Configurar el workspace</h3><ul>
+      <li><b>Spark:</b> el <i>starter pool</i> arranca en segundos porque ya está precalentado. Un <i>custom pool</i> te deja elegir el tamaño de nodo y el autoescalado. Los <i>environments</i> fijan librerías y versión del runtime.</li>
+      <li><b>Modo de alta concurrencia:</b> varios notebooks del mismo usuario comparten una sesión de Spark.</li>
+      <li><b>Dominios:</b> agrupan workspaces por área de negocio para delegar el gobierno.</li>
+      <li><b>OneLake:</b> define si se puede acceder a los datos con herramientas externas a Fabric.</li></ul></div>
+    <div class="card"><h3>2. Ciclo de vida</h3><ul>
+      <li><b>Git integration</b> con Azure DevOps o GitHub. Se conecta <i>a nivel de workspace</i>, a una rama.</li>
+      <li><b>Database projects</b> (.sqlproj) guardan el esquema del warehouse como código y lo despliegan con DACPAC.</li>
+      <li><b>Deployment pipelines:</b> etapas Dev → Test → Prod. Las <i>deployment rules</i> cambian la fuente de datos o un parámetro en cada etapa.</li></ul></div>
+    <div class="card"><h3>3. Seguridad y gobierno</h3><ul>
+      <li><b>Roles de workspace:</b> Admin › Member (puede compartir y agregar personas) › Contributor (crea y edita) › Viewer (solo lee).</li>
+      <li><b>A nivel de item:</b> compartir con <i>ReadData</i> (SQL), <i>ReadAll</i> (OneLake con Spark) o <i>Build</i>.</li>
+      <li><b>RLS:</b> función de predicado + <code>CREATE SECURITY POLICY</code>. <b>CLS:</b> <code>GRANT SELECT</code> sobre columnas. <b>DDM:</b> <code>MASKED WITH (FUNCTION='email()')</code>. Quien tiene <code>UNMASK</code> ve el dato real.</li>
+      <li><b>Etiquetas de confidencialidad</b> de Purview. <b>Endoso:</b> Promoted, Certified (solo quien autorice el admin) y Master data.</li></ul></div>
+    <div class="card"><h3>4. Orquestar procesos</h3><ul>
+      <li><b>Pipeline</b> para mover y copiar a escala, con poco código. <b>Notebook</b> para lógica compleja con Python o Spark.</li>
+      <li><b>Triggers:</b> programados, o por evento (llega un archivo a Blob Storage, desde el Real-Time hub).</li>
+      <li><b>Expresiones:</b> <code>@pipeline().parameters.x</code> y <code>@activity('Lookup').output.value</code> dentro de un ForEach.</li>
+      <li><b>Notebooks:</b> celda de parámetros, y <code>notebookutils.notebook.runMultiple</code> para ejecutar un DAG.</li></ul></div>
+  </div>
+  <div class="next" style="justify-content:flex-start"><button class="btn" id="s1Play">Practicar este dominio</button></div>
+</section>
+
+<style>
+.tm{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tm h3{font-size:20px;margin-bottom:6px}
+.tm .d{margin:12px 0 4px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.tm ul{margin:0;padding-left:18px;font-size:15px}
+</style>
+<section class="view" id="v-temario" hidden>
+  <h2 style="font-size:clamp(28px,4.5vw,40px)">Qué mide cada examen</h2>
+  <p class="mut">Temario oficial de Microsoft Learn (DP-600 vigente desde el 19 de octubre de 2026). Para aprobar se necesitan 700 puntos de 1000, y la certificación se renueva cada año con una evaluación gratuita.</p>
+  <div class="tm" id="tmBox"></div>
+  <p class="mut" style="font-size:14px">Guías de estudio: <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700">DP-700</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600">DP-600</a> · <a href="https://www.youtube.com/watch?v=AWlkiNh9w28">Sesión 1 en YouTube</a></p>
+</section>
+</main>
+
+<script>
+{
+/* ======================= datos ======================= */
+const DOM={ "700":["Implementar y administrar","Ingesta y transformación","Monitoreo y optimización"], "600":["Mantener la solución","Preparar los datos","Modelos semánticos"] };
+const PESO={ "700":["30–35 %","30–35 %","30–35 %"], "600":["25–30 %","45–50 %","25–30 %"] };
+const TEMARIO={ "700":[
+  ["Workspace: Spark, dominios, OneLake y flujos de datos","Ciclo de vida: Git, database projects y deployment pipelines","Seguridad: workspace, item, RLS/CLS/OLS, archivos, DDM, etiquetas y endoso","Orquestación: pipeline o notebook, triggers, parámetros y expresiones"],
+  ["Cargas completas e incrementales, preparar datos para el modelo dimensional, streaming","Batch: elegir el almacén; dataflows, notebooks o T-SQL; shortcuts; mirroring; PySpark, SQL y KQL; duplicados, nulos y datos tardíos","Streaming: elegir el motor, eventstreams, Spark structured streaming, KQL y ventanas"],
+  ["Monitorear la ingesta, las transformaciones y el refresh del modelo semántico; alertas","Resolver errores de pipelines, dataflows, notebooks, eventhouse, eventstream y T-SQL","Optimizar tablas del lakehouse, pipelines, el warehouse, eventstreams y eventhouses, Spark y las consultas"]],
+ "600":[
+  ["Seguridad: workspace, item, RLS/CLS/OLS/archivos, etiquetas y endoso","Ciclo de vida: Git, .pbip, deployment pipelines, análisis de impacto, XMLA, .pbit y .pbids"],
+  ["Obtener datos: conexiones, OneLake catalog, Real-Time hub, elegir el almacén, integración de OneLake","Transformar: vistas, funciones y SP, esquema estrella, desnormalizar, agregar, unir, duplicados y nulos, tipos de dato","Consultar con el editor visual, SQL, KQL y DAX"],
+  ["Diseñar: modo de almacenamiento, esquema estrella, puentes y relaciones muchos a muchos, DAX (iteradores, ventanas), calculation groups, formatos dinámicos, field parameters, formato de modelo grande, modelos compuestos","Optimizar: rendimiento de visuales y DAX, Direct Lake (fallback y refresh), Direct Lake on OneLake vs. SQL endpoint, refresh incremental"]] };
+
+/* Preguntas: e examen, d dominio (0-2), q, o opciones (la primera es la correcta), x explicación */
+const Q=[
+/* ---- DP-700 · dominio 1 ---- */
+{e:"700",d:0,q:"Los ingenieros quieren que las sesiones de Spark de los notebooks arranquen en segundos, sin configurar nada. ¿Qué usas?",o:["El starter pool del workspace","Un custom pool con autoescalado","Un environment con librerías personalizadas","El modo de alta concurrencia desactivado"],x:"Los starter pools ya están precalentados, por eso inician en segundos. Un custom pool tiene que aprovisionar nodos y tarda más."},
+{e:"700",d:0,q:"Un analista ejecuta cinco notebooks seguidos y quiere que compartan la misma sesión de Spark para ahorrar arranques. ¿Qué activas?",o:["El modo de alta concurrencia","Un starter pool por notebook","Autotune de Spark","El native execution engine"],x:"El modo de alta concurrencia permite que varios notebooks del mismo usuario compartan una sesión."},
+{e:"700",d:0,q:"¿En qué nivel se conecta la integración con Git en Fabric?",o:["Workspace","Item","Capacidad","Tenant"],x:"Cada workspace se conecta a un repositorio y a una rama de Azure DevOps o GitHub."},
+{e:"700",d:0,q:"Al desplegar de Test a Producción, el lakehouse de origen del modelo debe cambiar automáticamente. ¿Qué configuras?",o:["Deployment rules en el deployment pipeline","Una rama de Git por etapa","Un shortcut en cada workspace","Un parámetro del notebook"],x:"Las deployment rules cambian la fuente de datos o los parámetros de cada etapa durante el despliegue."},
+{e:"700",d:0,q:"Quieres versionar el esquema del warehouse (tablas, vistas, procedimientos) como código y desplegarlo con DACPAC. ¿Qué usas?",o:["Un SQL database project","Un dataflow Gen2","Un deployment pipeline sin Git","Un notebook con CREATE TABLE"],x:"Los database projects (.sqlproj) guardan el esquema como código y generan un DACPAC para desplegarlo."},
+{e:"700",d:0,q:"Un usuario debe crear y editar items en el workspace, pero no administrar permisos ni compartir. ¿Qué rol, con el menor privilegio?",o:["Contributor","Member","Admin","Viewer"],x:"Contributor crea, edita y elimina contenido. Member además puede compartir y agregar personas."},
+{e:"700",d:0,q:"Un auditor necesita consultar el warehouse con T-SQL, pero no debe tener ningún rol en el workspace. ¿Qué haces?",o:["Compartir el warehouse con el permiso «Read all data using SQL» (ReadData)","Darle el rol Viewer","Compartirlo solo con Build","Darle ReadAll en OneLake"],x:"Compartir el item con ReadData permite leer con SQL sin dar acceso al workspace."},
+{e:"700",d:0,q:"¿Qué objetos implementan la seguridad a nivel de fila (RLS) en un warehouse de Fabric?",o:["Una función con valores de tabla como predicado + CREATE SECURITY POLICY","GRANT SELECT sobre columnas","Una regla de dynamic data masking","Un rol en el workspace"],x:"La RLS se define con un predicado de filtro (una función inline) que una security policy aplica a la tabla."},
+{e:"700",d:0,q:"El correo de los clientes debe verse como aXX@XXXX.com para la mayoría, pero completo para Cumplimiento. ¿Qué aplicas?",o:["Dynamic data masking con email() y el permiso UNMASK para Cumplimiento","Column-level security","Una etiqueta de confidencialidad","Row-level security"],x:"La función email() de DDM enmascara el valor, y quien tiene UNMASK ve el dato real."},
+{e:"700",d:0,q:"¿Quién puede marcar un item como «Certified»?",o:["Solo los usuarios autorizados por el administrador de Fabric","Cualquier Member del workspace","El propietario del item","Cualquier Contributor"],x:"Promoted lo puede marcar quien tenga permisos de escritura. Certified y Master data requieren la autorización del administrador."},
+{e:"700",d:0,q:"Copiar 300 tablas de un SQL Server on-premises a OneLake cada noche, con el mínimo código. ¿Qué eliges?",o:["Un pipeline con Copy activity dentro de un ForEach","Un notebook de PySpark por tabla","Un eventstream","Un shortcut"],x:"Los pipelines están hechos para mover datos a escala con poco código, por ejemplo un ForEach sobre la lista de tablas."},
+{e:"700",d:0,q:"En un ForEach, ¿qué expresión itera la lista que devolvió una actividad Lookup llamada «Lookup1»?",o:["@activity('Lookup1').output.value","@pipeline().parameters.Lookup1","@item().Lookup1","@variables('Lookup1')"],x:"La salida de un Lookup sin «First row only» queda en output.value. Dentro del ForEach, @item() es el elemento actual."},
+{e:"700",d:0,q:"El pipeline debe ejecutarse apenas llegue un archivo nuevo a un contenedor de Azure Blob Storage. ¿Qué trigger usas?",o:["Un trigger por evento de almacenamiento","Un schedule cada minuto","Un trigger manual","Una alerta de Monitoring hub"],x:"Los event-based triggers reaccionan a eventos de Blob Storage, como la creación de un archivo."},
+{e:"700",d:0,q:"Quieres ejecutar varios notebooks con dependencias entre ellos (un DAG) desde un notebook maestro. ¿Qué usas?",o:["notebookutils.notebook.runMultiple","%run de cada notebook en paralelo","Un Copy activity","Un dataflow Gen2"],x:"runMultiple recibe un DAG con las actividades y sus dependencias, y las ejecuta respetando el orden."},
+/* ---- DP-700 · dominio 2 ---- */
+{e:"700",d:1,q:"El equipo solo sabe T-SQL y necesita transacciones que abarquen varias tablas. ¿Qué almacén eliges?",o:["Warehouse","Lakehouse","Eventhouse","SQL analytics endpoint del lakehouse"],x:"El warehouse tiene DML completo y transacciones multitabla. El SQL analytics endpoint del lakehouse es de solo lectura."},
+{e:"700",d:1,q:"Telemetría de sensores que llega cada segundo y se consulta por rangos de tiempo con baja latencia. ¿Qué almacén?",o:["Eventhouse (base de datos KQL)","Warehouse","Lakehouse con archivos CSV","Un modelo semántico en Import"],x:"El eventhouse está optimizado para series de tiempo y streaming, y se consulta con KQL."},
+{e:"700",d:1,q:"Quieres leer datos de un bucket de Amazon S3 desde el lakehouse sin copiarlos. ¿Qué creas?",o:["Un shortcut","Mirroring","Un Copy activity","Un dataflow Gen2"],x:"Un shortcut apunta a los datos donde están (S3, ADLS Gen2, GCS u OneLake) sin duplicarlos."},
+{e:"700",d:1,q:"Necesitas una réplica casi en tiempo real de una Azure SQL Database en OneLake, en formato Delta y sin construir ETL. ¿Qué usas?",o:["Mirroring","Un shortcut","Un pipeline programado cada hora","Un eventstream"],x:"El mirroring replica continuamente la base de origen en tablas Delta de OneLake."},
+{e:"700",d:1,q:"Una carga incremental lee solo las filas nuevas o modificadas desde la última ejecución. ¿Qué patrón es el clásico?",o:["Watermark: guardar el último valor de una columna de fecha o ID y filtrar por encima de él","Truncar y recargar todo cada vez","Leer todo y quitar duplicados al final","Usar un shortcut"],x:"El high-watermark registra el último valor cargado y en la siguiente ejecución solo trae lo posterior."},
+{e:"700",d:1,q:"En la dimensión Cliente debes conservar el historial de cambios de dirección. ¿Qué tipo de SCD?",o:["Tipo 2: nueva fila con vigencia (desde/hasta) e indicador de fila actual","Tipo 1: sobrescribir","Tipo 0: no cambiar nunca","Tipo 3 con 10 columnas de historial"],x:"El tipo 2 inserta una fila por versión, así el historial queda completo."},
+{e:"700",d:1,q:"¿Qué instrucción de Delta hace un upsert: actualizar si existe e insertar si no?",o:["MERGE INTO","INSERT OVERWRITE","COPY INTO","OPTIMIZE"],x:"MERGE compara el origen con el destino por una llave y aplica UPDATE, INSERT o DELETE según el caso."},
+{e:"700",d:1,q:"En PySpark, ¿cómo eliminas filas duplicadas considerando solo las columnas id y fecha?",o:["df.dropDuplicates(['id','fecha'])","df.distinct('id','fecha')","df.dropna(['id','fecha'])","df.groupBy().count()"],x:"dropDuplicates recibe un subconjunto de columnas. distinct() compara todas las columnas."},
+{e:"700",d:1,q:"Usuarios de negocio quieren transformar datos con una interfaz tipo Power Query, sin código. ¿Qué herramienta?",o:["Dataflow Gen2","Notebook de PySpark","Procedimiento T-SQL","KQL queryset"],x:"Dataflow Gen2 trae Power Query al servicio y puede escribir en un lakehouse o un warehouse."},
+{e:"700",d:1,q:"En Spark structured streaming llegan eventos con hasta 10 minutos de retraso. ¿Qué defines para aceptarlos sin que el estado crezca sin límite?",o:["withWatermark('eventTime','10 minutes')","trigger(once=True)","Un checkpoint distinto","repartition(10)"],x:"El watermark le dice al motor cuánto retraso tolerar antes de cerrar las ventanas y liberar el estado."},
+{e:"700",d:1,q:"En KQL, ¿cómo cuentas eventos en ventanas fijas de 5 minutos que no se solapan?",o:["summarize count() by bin(Timestamp, 5m)","take 5m","extend bin(5m)","project Timestamp, 5m"],x:"bin() agrupa el tiempo en intervalos fijos, que es una ventana tumbling."},
+{e:"700",d:1,q:"Necesitas promedios de los últimos 10 minutos recalculados cada 1 minuto, con ventanas que se solapan. ¿Qué ventana?",o:["Hopping","Tumbling","Session","Snapshot"],x:"Las hopping tienen tamaño fijo y avanzan un salto menor que su tamaño, por eso se solapan."},
+{e:"700",d:1,q:"Quieres agrupar los clics de cada usuario mientras no haya más de 30 minutos de inactividad entre ellos. ¿Qué ventana?",o:["Session","Tumbling","Hopping","Sliding de tamaño fijo"],x:"La ventana de sesión se cierra después de un intervalo sin eventos."},
+{e:"700",d:1,q:"¿Qué es obligatorio para que un stream de Spark que escribe en Delta se recupere después de un fallo sin duplicar datos?",o:["Un checkpointLocation","Un starter pool","V-Order","Una vista materializada"],x:"El checkpoint guarda los offsets y el estado. Sin él, el stream no sabe desde dónde retomar."},
+{e:"700",d:1,q:"Ingestas desde Event Hubs sin código y envías a un eventhouse y a Activator a la vez. ¿Qué item usas?",o:["Eventstream","Pipeline","Dataflow Gen2","Notebook"],x:"El eventstream captura, transforma y enruta eventos a varios destinos en tiempo real."},
+{e:"700",d:1,q:"¿Qué comando de T-SQL carga archivos Parquet de ADLS Gen2 a una tabla del warehouse con alto rendimiento?",o:["COPY INTO","BULK INSERT desde el SQL endpoint del lakehouse","MERGE","CREATE SHORTCUT"],x:"COPY INTO es la forma recomendada de cargar archivos externos al warehouse."},
+/* ---- DP-700 · dominio 3 ---- */
+{e:"700",d:2,q:"¿Dónde ves en un solo lugar el estado de las ejecuciones de pipelines, notebooks y dataflows de varios workspaces?",o:["Monitoring hub","Capacity Metrics app","Lineage view","Admin portal > Tenant settings"],x:"El Monitoring hub centraliza el historial y el estado de las actividades de Fabric."},
+{e:"700",d:2,q:"La capacidad se está saturando (throttling). ¿Qué herramienta muestra el consumo de CU por item?",o:["Microsoft Fabric Capacity Metrics app","Monitoring hub","Performance Analyzer","Query insights"],x:"La Capacity Metrics app muestra el uso de CU, el smoothing y el throttling por item y operación."},
+{e:"700",d:2,q:"Quieres un aviso en Teams cuando la temperatura de un stream supere los 80 °C. ¿Qué usas?",o:["Activator (alertas sobre datos en tiempo real)","Un schedule de pipeline","Una etiqueta de confidencialidad","Una deployment rule"],x:"Activator detecta condiciones en los datos y dispara acciones, como enviar un mensaje a Teams o correo."},
+{e:"700",d:2,q:"Una tabla Delta tiene miles de archivos pequeños y las lecturas se volvieron lentas. ¿Qué ejecutas?",o:["OPTIMIZE (compacta archivos; con V-Order para lectura)","VACUUM","DESCRIBE HISTORY","ANALYZE TABLE"],x:"OPTIMIZE compacta los archivos pequeños en archivos grandes. VACUUM solo borra archivos que ya no se usan."},
+{e:"700",d:2,q:"¿Qué hace VACUUM en una tabla Delta y cuál es su retención por defecto?",o:["Elimina los archivos que ya no se referencian y son más antiguos que la retención; por defecto 7 días","Compacta archivos; por defecto 1 día","Borra el historial del log; por defecto 30 días","Reordena con Z-Order; sin retención"],x:"VACUUM libera almacenamiento y limita el time travel a la retención, que por defecto es de 168 horas."},
+{e:"700",d:2,q:"Unes una tabla de hechos enorme con una dimensión de 5 MB y hay mucho shuffle. ¿Qué optimización aplicas?",o:["Un broadcast join de la dimensión","Hacer collect() de la tabla de hechos","Aumentar el retry del pipeline","VACUUM a la dimensión"],x:"El broadcast envía la tabla pequeña a todos los ejecutores y evita redistribuir la grande."},
+{e:"700",d:2,q:"¿Dónde encuentras las consultas más lentas que se ejecutaron en un warehouse?",o:["En las vistas de queryinsights (p. ej., queryinsights.long_running_queries)","En la Capacity Metrics app","En sys.dm_exec_sessions del lakehouse","En el log de Git"],x:"Query insights guarda el historial de consultas, las de larga duración y las que más se repiten."},
+{e:"700",d:2,q:"En un eventhouse, las consultas sobre los últimos 30 días deben ser rápidas y los datos se guardan un año. ¿Qué configuras?",o:["Caching policy de 30 días y retention policy de 365 días","Retention de 30 días","OPTIMIZE semanal","Un shortcut a S3"],x:"La caching policy define qué datos quedan en caché caliente, y la retention policy cuánto tiempo se conservan."},
+{e:"700",d:2,q:"Una Copy activity falla a veces por cortes de red pasajeros. ¿Qué configuras primero?",o:["Retry e intervalo de reintento en la actividad","Más nodos de Spark","Un deployment pipeline","Un trigger por evento"],x:"Los reintentos resuelven los fallos transitorios. Para manejar errores, usa la ruta «On failure»."},
+{e:"700",d:2,q:"Una consulta del warehouse elige un mal plan después de una carga masiva. ¿Qué revisas primero?",o:["Las estadísticas: actualizarlas o crearlas en las columnas de filtro y join","El rol del usuario","La etiqueta de confidencialidad","La caching policy"],x:"Con estadísticas desactualizadas, el optimizador estima mal las filas y elige un plan peor."},
+{e:"700",d:2,q:"Un notebook falla con «OutOfMemory» en el driver. ¿Cuál es la causa más probable?",o:["Hacer collect() o toPandas() de un DataFrame grande","Usar broadcast en una tabla de 5 MB","Usar un starter pool","Escribir en formato Delta"],x:"collect() y toPandas() traen todos los datos al driver. Filtra o agrega antes de hacerlo."},
+/* ---- DP-600 · dominio 1 ---- */
+{e:"600",d:0,q:"Quieres el informe y el modelo de Power BI Desktop como archivos de texto en Git. ¿Qué formato guardas?",o:["Power BI project (.pbip)","Plantilla .pbit","Archivo .pbix","Origen .pbids"],x:"El .pbip guarda el informe y el modelo en carpetas de archivos de texto que Git puede comparar."},
+{e:"600",d:0,q:"Antes de cambiar una columna del lakehouse quieres saber qué modelos e informes dependen de ella. ¿Qué usas?",o:["El análisis de impacto (lineage view)","Performance Analyzer","El Monitoring hub","Query insights"],x:"El análisis de impacto muestra los items de los que depende y los que dependen de él, aunque estén en otros workspaces."},
+{e:"600",d:0,q:"Quieres desplegar cambios al modelo semántico con Tabular Editor. ¿Qué debe estar habilitado?",o:["El endpoint XMLA en lectura y escritura en la capacidad","La integración con Git","El modo Direct Lake","Field parameters"],x:"Las herramientas externas escriben en el modelo a través del endpoint XMLA, que debe estar en modo read-write."},
+{e:"600",d:0,q:"Quieres repartir un archivo que solo abra Power BI Desktop ya conectado a un origen, sin modelo ni informe. ¿Qué archivo?",o:[".pbids",".pbit",".pbip",".pbix"],x:"El .pbids solo guarda la conexión. El .pbit es una plantilla con el modelo y el informe, pero sin datos."},
+{e:"600",d:0,q:"Ciertos usuarios no deben ni ver que existe la tabla Salarios en el modelo. ¿Qué aplicas?",o:["Object-level security (OLS)","Row-level security","Dynamic data masking","Una etiqueta de confidencialidad"],x:"La OLS oculta tablas o columnas a un rol, como si no existieran. Se configura, por ejemplo, con Tabular Editor."},
+{e:"600",d:0,q:"En RLS dinámica del modelo semántico, ¿qué función devuelve el usuario que inició sesión?",o:["USERPRINCIPALNAME()","SELECTEDVALUE()","USERELATIONSHIP()","CURRENTGROUP()"],x:"USERPRINCIPALNAME() devuelve el UPN, que el filtro del rol compara con una tabla de usuarios."},
+{e:"600",d:0,q:"Un modelo semántico está validado por el equipo de datos y debe destacarse como fuente oficial. ¿Qué haces?",o:["Endosarlo como Certified","Ponerle una etiqueta Confidencial","Moverlo a Mi área de trabajo","Activar RLS"],x:"El endoso Certified indica que el contenido cumple los estándares de la organización."},
+/* ---- DP-600 · dominio 2 ---- */
+{e:"600",d:1,q:"¿Desde dónde descubres los lakehouses, warehouses y modelos a los que tienes acceso en toda la organización?",o:["OneLake catalog","Monitoring hub","Capacity Metrics app","Admin portal"],x:"El OneLake catalog permite buscar y explorar los items de datos a los que tienes acceso."},
+{e:"600",d:1,q:"Necesitas que los datos de una base KQL se puedan leer como tablas Delta desde un lakehouse. ¿Qué activas?",o:["OneLake availability en el eventhouse o la base KQL","Mirroring del lakehouse","Un shortcut de S3","XMLA read-write"],x:"La disponibilidad en OneLake expone los datos del eventhouse como Delta para otros motores."},
+{e:"600",d:1,q:"¿Qué puedes hacer en el SQL analytics endpoint de un lakehouse?",o:["Crear vistas y funciones y consultar con T-SQL, pero no modificar datos","INSERT y UPDATE sobre las tablas Delta","Crear tablas con CREATE TABLE AS SELECT","Ejecutar MERGE"],x:"El SQL analytics endpoint es de solo lectura para las tablas. Para escribir con T-SQL necesitas un warehouse."},
+{e:"600",d:1,q:"En un esquema estrella, ¿dónde van normalmente las medidas numéricas como importe y cantidad?",o:["En la tabla de hechos","En las dimensiones","En una tabla puente","En una tabla de parámetros"],x:"Los hechos guardan los eventos medibles y las llaves a las dimensiones. Las dimensiones describen."},
+{e:"600",d:1,q:"¿Para qué sirve una llave sustituta (surrogate key) en una dimensión?",o:["Para identificar cada versión de la fila sin depender de la llave del sistema origen","Para cifrar la columna","Para particionar la tabla de hechos","Para crear RLS"],x:"La llave sustituta permite el SCD tipo 2 y aísla al modelo de los cambios del origen."},
+{e:"600",d:1,q:"En KQL, ¿cómo devuelves solo 10 filas cualesquiera de la tabla Ventas?",o:["Ventas | take 10","SELECT TOP 10 * FROM Ventas","Ventas | top 10","Ventas | summarize 10"],x:"take (o limit) devuelve N filas sin orden. top N by col las ordena."},
+{e:"600",d:1,q:"En KQL, ¿cuál es el equivalente de WHERE de SQL?",o:["where","project","extend","summarize"],x:"where filtra filas, project elige columnas, extend agrega columnas y summarize agrega."},
+{e:"600",d:1,q:"Necesitas filtrar y agregar datos de un warehouse sin escribir código, arrastrando pasos. ¿Qué usas?",o:["El editor visual de consultas","El DAX query view","Un notebook","El endpoint XMLA"],x:"El editor visual de consultas tiene una experiencia tipo Power Query y genera el SQL por ti."},
+{e:"600",d:1,q:"Juntas Ventas y Clientes en un mismo DataFrame o tabla para simplificar los informes. ¿Cómo se llama esa técnica?",o:["Desnormalizar","Normalizar","Particionar","Indexar"],x:"Desnormalizar une tablas relacionadas para reducir joins en el consumo."},
+{e:"600",d:1,q:"En T-SQL, ¿qué función numera las filas por cliente para quedarte con la más reciente y descartar duplicados?",o:["ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY fecha DESC)","COUNT(*) GROUP BY cliente","DISTINCT cliente","RANK() sin PARTITION"],x:"Con ROW_NUMBER particionado y filtrado por = 1 te quedas con una fila por cliente."},
+/* ---- DP-600 · dominio 3 ---- */
+{e:"600",d:2,q:"Un modelo de 3 TB en Delta, en OneLake, debe consultarse con rendimiento de Import pero sin copiar los datos. ¿Qué modo?",o:["Direct Lake","Import","DirectQuery","Dual"],x:"Direct Lake lee los archivos Delta directamente a memoria, sin importarlos ni lanzar SQL en cada consulta."},
+{e:"600",d:2,q:"En un modelo compuesto, ¿qué modo de almacenamiento conviene para las dimensiones compartidas entre tablas Import y DirectQuery?",o:["Dual","Import","DirectQuery","Direct Lake"],x:"Dual se comporta como Import o como DirectQuery según la consulta, y evita relaciones limitadas."},
+{e:"600",d:2,q:"Un modelo Direct Lake usa vistas del SQL analytics endpoint. ¿Qué pasa con esas consultas?",o:["Caen (fallback) a DirectQuery","Fallan siempre","Se importan automáticamente","Se ignoran las vistas"],x:"Las vistas, la RLS definida en SQL o superar los límites (guardrails) provocan el fallback a DirectQuery en Direct Lake sobre el SQL endpoint."},
+{e:"600",d:2,q:"Quieres que un modelo Direct Lake nunca caiga a DirectQuery y que falle si no puede usar Direct Lake. ¿Qué configuras?",o:["DirectLakeBehavior = DirectLakeOnly","DirectLakeBehavior = Automatic","El modo Dual","Refresh incremental"],x:"DirectLakeOnly desactiva el fallback. Automatic (el valor por defecto) lo permite."},
+{e:"600",d:2,q:"¿Qué hace un «refresh» en un modelo Direct Lake?",o:["Un reframing: actualiza los metadatos para apuntar a la versión más reciente de los archivos Delta","Vuelve a importar todos los datos","Recrea las tablas Delta","Borra la caché de OneLake"],x:"El refresh de Direct Lake es barato: solo cambia el «frame» a la última versión de la tabla."},
+{e:"600",d:2,q:"Las ventas y el presupuesto se relacionan con Producto a distinto grano y aparece una relación muchos a muchos. ¿Qué patrón es el recomendado?",o:["Una tabla puente con relaciones uno a muchos","Filtro bidireccional en todas las relaciones","Unir todo en una sola tabla gigante","Quitar la relación"],x:"La tabla puente resuelve el muchos a muchos de forma controlada. Los filtros bidireccionales en todo el modelo traen ambigüedad y lentitud."},
+{e:"600",d:2,q:"Quieres reutilizar YTD, MTD y Año anterior en cualquier medida sin duplicar 30 medidas. ¿Qué usas?",o:["Un calculation group con SELECTEDMEASURE()","Field parameters","Una tabla de fechas por medida","Dynamic format strings"],x:"Los calculation groups aplican la misma lógica a la medida que esté en contexto."},
+{e:"600",d:2,q:"El usuario debe elegir en un slicer si el gráfico muestra Ventas, Margen o Unidades. ¿Qué implementas?",o:["Field parameters","Calculation groups","RLS","Un modelo compuesto"],x:"Los field parameters permiten cambiar las medidas o dimensiones de un visual desde un slicer."},
+{e:"600",d:2,q:"Una medida debe mostrarse en la moneda de cada país (S/, $, €) según el contexto. ¿Qué usas?",o:["Dynamic format strings","Una columna calculada de texto","FORMAT() en todas las medidas","Field parameters"],x:"Los dynamic format strings cambian el formato sin convertir el valor en texto, así sigue siendo numérico."},
+{e:"600",d:2,q:"¿Por qué conviene usar VAR en una medida DAX compleja?",o:["La expresión se evalúa una sola vez y el código se lee mejor","Para crear relaciones","Para activar RLS","Porque reemplaza a CALCULATE"],x:"Las variables evitan recalcular la misma expresión y facilitan depurar."},
+{e:"600",d:2,q:"¿Qué función DAX recorre fila por fila una tabla, evalúa una expresión y suma el resultado?",o:["SUMX","SUM","CALCULATE","SUMMARIZE"],x:"SUMX es un iterador. SUM solo suma una columna."},
+{e:"600",d:2,q:"¿Qué funciones DAX permiten comparar con la fila anterior o calcular un acumulado móvil en un visual?",o:["OFFSET, WINDOW e INDEX","LOOKUPVALUE y RELATED","ISINSCOPE y HASONEVALUE","USERELATIONSHIP"],x:"Son las funciones de ventana de DAX, y trabajan sobre una tabla ordenada y particionada."},
+{e:"600",d:2,q:"El modelo crecerá más allá de 10 GB en una capacidad de Fabric. ¿Qué habilitas?",o:["El formato de almacenamiento de modelo grande (large semantic model storage format)","DirectQuery en todo","Más workspaces","Un .pbit"],x:"El formato de modelo grande permite superar el límite por defecto y mejora las escrituras por XMLA."},
+{e:"600",d:2,q:"¿Qué parámetros necesita Power Query para configurar el refresh incremental?",o:["RangeStart y RangeEnd, de tipo Fecha/Hora","StartDate y EndDate de texto","Un parámetro Año entero","Ninguno"],x:"RangeStart y RangeEnd (Date/Time) filtran las particiones que se refrescan."},
+{e:"600",d:2,q:"Una columna de fecha y hora con segundos hace que el modelo pese mucho. ¿Qué haces?",o:["Separarla en una columna de fecha y otra de hora (o quitar los segundos) para bajar la cardinalidad","Convertirla a texto","Ponerla en modo Dual","Duplicarla"],x:"VertiPaq comprime por valores distintos: menos cardinalidad significa menos memoria y consultas más rápidas."},
+{e:"600",d:2,q:"¿Qué herramienta de Power BI Desktop mide cuánto tarda cada visual en DAX y en renderizar?",o:["Performance Analyzer","Lineage view","Monitoring hub","Capacity Metrics app"],x:"Performance Analyzer separa el tiempo de la consulta DAX, del visual y de otros pasos, y puedes copiar la consulta."}
+];
+
+const FICHAS=[
+["700","Starter pool vs. custom pool","El starter pool está precalentado y arranca en segundos, con configuración estándar. El custom pool permite elegir el tamaño de nodo y el autoescalado, pero tarda más en arrancar."],
+["700","Lakehouse · Warehouse · Eventhouse","Lakehouse: Spark, archivos y tablas Delta, SQL endpoint de solo lectura. Warehouse: T-SQL completo y transacciones multitabla. Eventhouse: KQL, series de tiempo y streaming."],
+["700","Shortcut vs. mirroring","Shortcut: un puntero a los datos donde están, sin copiarlos. Mirroring: una réplica continua de una base (Azure SQL, Cosmos DB, Snowflake…) en Delta dentro de OneLake."],
+["700","Ventanas de streaming","Tumbling: fijas, sin solape. Hopping: fijas y con solape. Sliding: se mueven con cada evento. Session: se cierran tras un intervalo de inactividad. Snapshot: eventos con el mismo timestamp."],
+["700","OPTIMIZE · V-Order · VACUUM","OPTIMIZE compacta los archivos pequeños. V-Order ordena los datos al escribir para leerlos más rápido. VACUUM borra los archivos que ya no se referencian (7 días por defecto)."],
+["700","Expresiones de pipeline","@pipeline().parameters.x · @activity('A').output.value · @item() dentro de un ForEach · @variables('v') · @concat() y @formatDateTime() para armar valores."],
+["700","Seguridad en el warehouse","RLS: predicado + SECURITY POLICY. CLS: GRANT SELECT (col). DDM: MASKED WITH (FUNCTION='default()|email()|random()|partial()'). UNMASK muestra el dato real."],
+["700","Monitorear","Monitoring hub para las ejecuciones. Capacity Metrics app para el consumo de CU. Query insights para las consultas lentas del warehouse. Activator para alertas sobre datos."],
+["600","Modos de almacenamiento","Import: rápido, con copia en memoria. DirectQuery: en vivo y más lento. Dual: ambos, ideal para dimensiones compartidas. Direct Lake: lee Delta de OneLake sin importar."],
+["600","Direct Lake: dos sabores","On SQL endpoint: puede caer a DirectQuery (por vistas, RLS en SQL o límites). On OneLake: lee las tablas de OneLake directamente. El refresh solo hace reframing de los metadatos."],
+["600","Archivos de Power BI",".pbix: informe, modelo y datos. .pbip: proyecto en texto para Git. .pbit: plantilla sin datos. .pbids: solo la conexión al origen."],
+["600","RLS · OLS · CLS","RLS filtra filas con DAX (USERPRINCIPALNAME). OLS oculta tablas o columnas a un rol. En el warehouse, CLS se hace con GRANT sobre columnas."],
+["600","Calculation groups vs. field parameters","Calculation group: aplica la misma lógica (YTD, Año anterior) a cualquier medida con SELECTEDMEASURE(). Field parameter: el usuario elige qué medida o columna ve el visual."],
+["600","Refresh incremental","Parámetros RangeStart y RangeEnd (Fecha/Hora). Defines cuánto historial guardar y cuánto refrescar. Necesita que el origen soporte el filtro (query folding)."],
+["600","DAX que debes dominar","Iteradores: SUMX y AVERAGEX. Contexto: CALCULATE y transición de contexto. Ventanas: OFFSET, WINDOW e INDEX. Información: ISINSCOPE, HASONEVALUE y SELECTEDVALUE. Usa VAR."],
+["600","KQL en 30 segundos","T | where cond | project cols | extend nueva = … | summarize count() by bin(ts, 1h) | top 10 by x | take 10. Se lee de izquierda a derecha, como una tubería."]
+];
+
+/* ======================= estado ======================= */
+const KEY="fabric-dp-trainer-v1";
+let S={xp:0,dias:[],stats:{},errores:[],mejor:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+Q.forEach((q,i)=>q.id=q.e+"-"+i);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let EX="700";
+
+function racha(){const d=new Set(S.dias);let n=0;const t=new Date();for(;;){const k=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");if(d.has(k)){n++;t.setDate(t.getDate()-1);}else break;}return n;}
+function hud(){const lv=Math.floor(Math.sqrt(S.xp/60))+1;$("#sNivel").textContent=lv;$("#sXp").textContent=S.xp.toLocaleString("es-PE");$("#sRacha").textContent=racha();
+  $("#errCount").textContent=S.errores.length+" pendientes";}
+function domHTML(e){return DOM[e].map((n,d)=>{const st=S.stats[e+"-"+d]||{ok:0,n:0};const p=st.n?Math.round(100*st.ok/st.n):0;
+  return `<button class="dom" data-e="${e}" data-d="${d}" style="width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left"><span class="tag">${PESO[e][d]}</span><span>${esc(n)}</span><b>${st.n?p+" %":"–"}</b><span class="bar"><i style="width:${p}%"></i></span></button>`;}).join("");}
+function renderHome(){hud();$("#dom700").innerHTML=domHTML("700");$("#dom600").innerHTML=domHTML("600");}
+
+/* ======================= quiz ======================= */
+let G=null,tick=null;
+const MODES={train:"Entrenamiento",clock:"Contrarreloj",surv:"Supervivencia",exam:"Simulacro",errors:"Repasar errores"};
+function pool(ex,dom){return Q.filter(q=>(ex==="all"||q.e===ex)&&(dom==null||q.d===dom));}
+function start(mode,ex,dom){
+  let P=mode==="errors"?Q.filter(q=>S.errores.includes(q.id)):pool(ex,dom);
+  if(!P.length){alertBox("No hay preguntas en esta selección. ¡Sin errores pendientes!");return;}
+  P=shuffle(P);if(mode==="train")P=P.slice(0,10);if(mode==="exam")P=P.slice(0,30);
+  G={mode,ex,dom,P,i:0,ok:0,score:0,combo:0,lives:3,t0:Date.now(),lim:mode==="clock"?90:mode==="exam"?45*60:0,res:[]};
+  location.hash="quiz";clearInterval(tick);if(G.lim)tick=setInterval(timer,250);show();}
+function alertBox(m){const b=$("#modes");const p=document.createElement("p");p.className="note";p.textContent=m;b.after(p);setTimeout(()=>p.remove(),3500);}
+function timer(){const el=(Date.now()-G.t0)/1000,left=Math.max(0,G.lim-el);$("#qTimer i").style.width=(100*left/G.lim)+"%";
+  if(G.mode==="exam"){const m=Math.floor(left/60),s=Math.floor(left%60);$("#qScore").textContent=m+":"+String(s).padStart(2,"0");}
+  if(left<=0)fin();}
+function show(){
+  if(G.mode!=="surv"&&G.mode!=="clock"&&G.i>=G.P.length)return fin();
+  if((G.mode==="surv"||G.mode==="clock")&&G.i>=G.P.length){G.P=G.P.concat(shuffle(pool(G.ex,G.dom)));}
+  const q=G.P[G.i];G.cur={q,opts:shuffle(q.o.map((t,k)=>({t,ok:k===0})))};
+  $("#qMode").textContent=MODES[G.mode]+(G.mode==="train"||G.mode==="exam"||G.mode==="errors"?` · ${G.i+1}/${G.P.length}`:"");
+  $("#qDom").textContent="DP-"+q.e+" · "+DOM[q.e][q.d];
+  $("#qLives").textContent=G.mode==="surv"?"♥".repeat(G.lives)+"♡".repeat(3-G.lives):"";
+  $("#qCombo").textContent=G.combo>1?"x"+Math.min(G.combo,5):"";
+  if(G.mode!=="exam")$("#qScore").textContent=G.score+" pts";
+  $("#qTimer").style.display=G.lim?"block":"none";
+  $("#qBody").innerHTML=`<div class="qcard"><h2>${esc(q.q)}</h2><div class="opts">${G.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(o.t)}</span></button>`).join("")}</div><div id="qExp"></div></div>`;}
+function answer(k){if(!G||G.cur.done)return;const {q,opts}=G.cur;G.cur.done=true;const ok=opts[k].ok;
+  const bs=document.querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(opts[j].ok)b.classList.add("ok");else if(j===k)b.classList.add("bad");});
+  const st=S.stats[q.e+"-"+q.d]||(S.stats[q.e+"-"+q.d]={ok:0,n:0});st.n++;
+  if(ok){st.ok++;G.ok++;G.combo++;const pts=10*Math.min(G.combo,5);G.score+=pts;S.xp+=G.mode==="exam"?10:pts;S.errores=S.errores.filter(x=>x!==q.id);
+    const c=$("#qCombo");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");}
+  else{G.combo=0;if(G.mode==="surv")G.lives--;if(!S.errores.includes(q.id))S.errores.push(q.id);}
+  G.res.push({q,ok});const d=hoy();if(!S.dias.includes(d))S.dias.push(d);save();hud();
+  if(G.mode==="clock"){setTimeout(()=>{G.i++;show();},ok?350:900);return;}
+  if(G.mode==="exam"){setTimeout(()=>{G.i++;show();},450);return;}
+  $("#qExp").innerHTML=`<div class="exp ${ok?"":"bad"}"><b>${ok?"¡Correcto!":"Respuesta: "+esc(q.o[0])}</b>${esc(q.x)}</div><div class="next"><button class="btn ghost" id="qQuit">Salir</button><button class="btn" id="qNext">${G.mode==="surv"&&G.lives<=0?"Ver resultado":"Siguiente"}</button></div>`;
+  $("#qLives").textContent=G.mode==="surv"?"♥".repeat(Math.max(0,G.lives))+"♡".repeat(3-Math.max(0,G.lives)):"";
+  $("#qNext").focus();}
+function next(){if(G.mode==="surv"&&G.lives<=0)return fin();G.i++;show();}
+function fin(){clearInterval(tick);const n=G.res.length;const key=G.mode+"-"+G.ex;let html;
+  if(G.mode==="exam"){const sc=Math.round(1000*G.ok/Math.max(1,G.P.length));const prev=S.mejor[key]||0;if(sc>prev)S.mejor[key]=sc;
+    const porD={};G.res.forEach(r=>{const k="DP-"+r.q.e+" · "+DOM[r.q.e][r.q.d];porD[k]=porD[k]||[0,0];porD[k][1]++;if(r.ok)porD[k][0]++;});
+    html=`<div class="big">${sc}</div><div class="pass" style="color:${sc>=700?"var(--ok)":"var(--bad)"}">${sc>=700?"Aprobado":"Aún no: necesitas 700"}</div><p class="mut">${G.ok} de ${G.P.length} correctas · mejor marca ${Math.max(sc,prev)}</p><div class="rows">${Object.entries(porD).map(([k,v])=>`<div><span>${esc(k)}</span><b>${v[0]}/${v[1]}</b></div>`).join("")}</div>`;}
+  else{const prev=S.mejor[key]||0;if(G.score>prev)S.mejor[key]=G.score;
+    html=`<div class="big">${G.score}</div><div class="pass">${G.score>prev&&prev?"¡Nuevo récord!":"puntos"}</div><p class="mut">${G.ok} de ${n} correctas${prev?" · récord anterior "+prev:""}</p>`;}
+  const fallas=G.res.filter(r=>!r.ok);
+  html+=fallas.length?`<div class="rows">${fallas.slice(0,8).map(r=>`<div style="display:block"><b>${esc(r.q.q)}</b><br><span class="mut">${esc(r.q.o[0])}</span></div>`).join("")}</div>`:"";
+  save();hud();$("#qScore").textContent="";$("#qTimer").style.display="none";$("#qCombo").textContent="";$("#qLives").textContent="";
+  $("#qBody").innerHTML=`<div class="qcard res">${html}<div class="next" style="justify-content:center"><button class="btn ghost" id="qHome">Menú</button><button class="btn" id="qAgain">Otra vez</button></div></div>`;G.done=true;}
+
+/* ======================= fichas ======================= */
+let FL="all";
+function renderFichas(){const sel=$("#flSel");sel.innerHTML=[["all","Todas"],["700","DP-700"],["600","DP-600"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${FL===k}">${t}</button>`).join("");
+  const L=FICHAS.filter(f=>FL==="all"||f[0]===FL);
+  $("#flRow").innerHTML=L.map(f=>`<button class="flash"><div class="in"><div class="f"><small>DP-${f[0]}</small><h3>${esc(f[1])}</h3><small>Toca para voltear</small></div><div class="b"><span>${esc(f[2])}</span><small class="mut">DP-${f[0]}</small></div></div></button>`).join("");
+  pos();}
+function pos(){const r=$("#flRow"),n=r.children.length;if(!n)return;const w=r.children[0].offsetWidth+12;$("#flPos").textContent=(Math.min(n,Math.round(r.scrollLeft/w)+1))+" de "+n;}
+function step(d){const r=$("#flRow"),w=r.children[0]?r.children[0].offsetWidth+12:300;r.scrollTo({left:r.scrollLeft+d*w,behavior:"smooth"});}
+
+/* ======================= temario ======================= */
+$("#tmBox").innerHTML=["700","600"].map(e=>`<div class="card"><h3>${e==="700"?"DP-700 · Fabric Data Engineer":"DP-600 · Fabric Analytics Engineer"}</h3>${DOM[e].map((n,d)=>`<div class="d"><span>${esc(n)}</span><span class="tag">${PESO[e][d]}</span></div><ul>${TEMARIO[e][d].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`).join("")}</div>`).join("");
+
+/* ======================= navegación y eventos ======================= */
+const VIEWS=["jugar","fichas","sesion1","temario","quiz"];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="jugar";if(v==="quiz"&&!G)v="jugar";
+  if(v!=="quiz"&&G&&!G.done){clearInterval(tick);G=null;}
+  for(const x of VIEWS)$("#v-"+x).hidden=x!==v;
+  document.body.classList.toggle("inquiz",v==="quiz");
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="quiz"&&a.dataset.v==="jugar")));
+  if(v==="jugar")renderHome();if(v==="fichas")renderFichas();window.scrollTo(0,0);}
+addEventListener("hashchange",route);
+$("#exSel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;EX=b.dataset.ex;document.querySelectorAll("#exSel button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+$("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(b)start(b.dataset.m,EX,null);});
+document.addEventListener("click",e=>{const d=e.target.closest(".dom");if(d)start("train",d.dataset.e,+d.dataset.d);
+  const o=e.target.closest(".opt");if(o)answer(+o.dataset.k);
+  if(e.target.closest("#qNext"))next();
+  if(e.target.closest("#qQuit")){G.done=true;fin();}
+  if(e.target.closest("#qHome")){G=null;location.hash="jugar";}
+  if(e.target.closest("#qAgain")){const g=G;start(g.mode,g.ex,g.dom);}
+  const f=e.target.closest(".flash");if(f)f.classList.toggle("flip");
+  const fs=e.target.closest("#flSel button");if(fs){FL=fs.dataset.f;renderFichas();$("#flRow").scrollLeft=0;}});
+$("#s1Play").addEventListener("click",()=>start("train","700",0));
+$("#flPrev").addEventListener("click",()=>step(-1));$("#flNext").addEventListener("click",()=>step(1));
+$("#flRow").addEventListener("scroll",pos,{passive:true});
+document.addEventListener("keydown",e=>{if($("#v-quiz").hidden||!G)return;const k="abcd".indexOf(e.key.toLowerCase());
+  if(k>=0&&!G.cur?.done&&k<G.cur.opts.length)answer(k);else if(e.key==="Enter"&&G.cur?.done&&$("#qNext"))next();
+  if(!$("#v-fichas").hidden){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);}});
+document.addEventListener("keydown",e=>{if($("#v-fichas").hidden)return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+$("#nQ").textContent=Q.length;
+route();
+}
+</script>
+</body>
+</html>
