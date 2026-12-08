@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Fabric DP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1f4b%22/%3E%3Cpath d=%22M16 44l16-26 16 26z%22 fill=%22%23e0115f%22/%3E%3C/svg%3E">
 <title>Fabric DP-700 y DP-600</title>
-<meta name="claude:search" content="Entrenador de estudio responsive para las certificaciones de Microsoft Fabric DP-700 (Data Engineer) y DP-600 (Analytics Engineer). Tiene fichas de conceptos por dominio, un resumen de la sesión 1 y un juego de preguntas con modos de entrenamiento, contrarreloj, supervivencia y simulacro. Muestra la racha, la experiencia y la precisión por dominio, y guarda el avance en el navegador. Funciona como un quiz o una app de flashcards optimizada para el celular.">
+<meta name="claude:search" content="Entrenador de estudio responsive para las certificaciones de Microsoft Fabric DP-700 (Data Engineer) y DP-600 (Analytics Engineer). Tiene lecciones de teoría por dominio con ejemplos de código, fichas de conceptos, un resumen de la sesión 1 y un juego de preguntas con modos de entrenamiento, contrarreloj, supervivencia y simulacro. Muestra la racha, la experiencia y la precisión por dominio, y guarda el avance en el navegador. Funciona como un quiz o una app de flashcards optimizada para el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ body.inquiz .top .row{display:none}body.inquiz .nav{margin-top:0}
   <div class="wrap">
     <div class="row">
       <div><h1>Microsoft Fabric · DP-700 y DP-600</h1>
-      <p>Fichas, la sesión 1 sintetizada y <span id="nQ">74</span> preguntas tipo examen para jugar desde el celular.</p></div>
+      <p>Teoría por dominio, fichas, la sesión 1 sintetizada y <span id="nQ">74</span> preguntas tipo examen para jugar desde el celular.</p></div>
       <div class="stats" aria-live="polite">
         <div class="stat"><b id="sNivel">1</b><span>Nivel</span></div>
         <div class="stat"><b id="sXp">0</b><span>XP</span></div>
@@ -65,6 +65,7 @@ body.inquiz .top .row{display:none}body.inquiz .nav{margin-top:0}
   <div class="navbar"><div class="wrap">
     <nav class="nav" id="nav">
       <a href="#jugar" data-v="jugar">Jugar</a>
+      <a href="#teoria" data-v="teoria">Teoría</a>
       <a href="#fichas" data-v="fichas">Fichas</a>
       <a href="#sesion1" data-v="sesion1">Sesión 1</a>
       <a href="#temario" data-v="temario">Temario</a>
@@ -224,6 +225,47 @@ main{padding:22px 0 60px}
 .tm .d{margin:12px 0 4px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
 .tm ul{margin:0;padding-left:18px;font-size:15px}
 </style>
+<style>
+.tprog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.tprog i{display:block;height:100%;background:var(--mag)}
+.tgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
+.tdom{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tdom h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.lsn{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:48px}
+.lsn:hover span{color:var(--mag)}
+.lsn small{color:var(--mut);white-space:nowrap;font-size:13px}
+.lesson{max-width:760px;margin:0 auto}
+.lhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.back{color:var(--mag);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lesson h2{font-size:clamp(28px,5vw,40px);margin:8px 0 18px}
+.lbody{font-size:17px;line-height:1.65}
+.lbody h3{font-size:21px;margin:26px 0 8px}
+.lbody p{margin:0 0 12px}.lbody ul,.lbody ol{padding-left:20px;margin:0 0 12px}.lbody li{margin:6px 0}
+.lbody table{border-collapse:collapse;width:100%;font-size:15px}
+.lbody table:has(th:nth-child(3)){min-width:460px}
+.lbody th,.lbody td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lbody th{background:var(--soft);font-weight:700}
+.lbody .scroll{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px}
+.lbody pre{background:#0b1f4b;color:#e8ecf8;border-radius:12px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0 0 14px}
+.lbody code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.lbody p code,.lbody li code,.lbody td code{background:var(--soft);padding:1px 5px;border-radius:5px}
+.trap{border-left:4px solid var(--mag);background:color-mix(in srgb,var(--mag) 9%,var(--card));border-radius:12px;padding:12px 16px;margin:18px 0}
+.trap b{display:block;font-family:"Red Hat Display",sans-serif;color:var(--mag);margin-bottom:2px}
+.lfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.lfoot .pn{flex-basis:100%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lfoot .pn a{text-decoration:none;font-size:14px;display:inline-flex;align-items:center;max-width:100%}
+@media(max-width:600px){.lbody{font-size:16px}.lfoot .btn{flex:1}.lfoot .pn a{flex:1;justify-content:center;text-align:center}}
+</style>
+<section class="view" id="v-teoria" hidden>
+  <h2 style="font-size:clamp(28px,4.5vw,40px)">Teoría por dominio</h2>
+  <p class="mut">Lecciones cortas con tablas para comparar, ejemplos de código y la trampa típica de cada tema. Al terminar una lección puedes practicar ese mismo dominio.</p>
+  <div class="seg" role="group" aria-label="Examen" id="tSel"></div>
+  <div class="tprog"><i id="tProgBar"></i></div><span class="mut" id="tProg" style="font-size:14px"></span>
+  <div class="tgrid" id="tIdx"></div>
+</section>
+<section class="view" id="v-leccion" hidden>
+  <article class="lesson"><div class="lhead" id="lHead"></div><h2 id="lTitle"></h2><div class="lbody" id="lBody"></div><div class="lfoot" id="lFoot"></div></article>
+</section>
 <section class="view" id="v-temario" hidden>
   <h2 style="font-size:clamp(28px,4.5vw,40px)">Qué mide cada examen</h2>
   <p class="mut">Temario oficial de Microsoft Learn (DP-600 vigente desde el 19 de octubre de 2026). Para aprobar se necesitan 700 puntos de 1000, y la certificación se renueva cada año con una evaluación gratuita.</p>
@@ -429,14 +471,454 @@ function step(d){const r=$("#flRow"),w=r.children[0]?r.children[0].offsetWidth+1
 /* ======================= temario ======================= */
 $("#tmBox").innerHTML=["700","600"].map(e=>`<div class="card"><h3>${e==="700"?"DP-700 · Fabric Data Engineer":"DP-600 · Fabric Analytics Engineer"}</h3>${DOM[e].map((n,d)=>`<div class="d"><span>${esc(n)}</span><span class="tag">${PESO[e][d]}</span></div><ul>${TEMARIO[e][d].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`).join("")}</div>`).join("");
 
+/* ======================= teoría ======================= */
+/* Cada lección: id, e (examen), d (dominio 0-2), t (título), min (lectura), h (HTML propio, contenido fijo) */
+const TEORIA=[
+/* ---------------- DP-700 · Implementar y administrar ---------------- */
+{id:"700-1-1",e:"700",d:0,t:"El mapa de Microsoft Fabric",min:6,h:`
+<p>Fabric es una plataforma de análisis SaaS: un solo producto que reúne la ingeniería de datos, el data warehouse, el tiempo real, la ciencia de datos y Power BI sobre un mismo almacenamiento, <b>OneLake</b>.</p>
+<h3>Las piezas</h3>
+<ul>
+<li><b>Capacidad (F SKU):</b> el poder de cómputo que pagas, medido en <i>Capacity Units</i> (CU). Todos los items de un workspace consumen CU de su capacidad.</li>
+<li><b>Workspace:</b> el contenedor de items, permisos y conexión a Git. Se asigna a una capacidad.</li>
+<li><b>OneLake:</b> un solo data lake por tenant, construido sobre ADLS Gen2. Las tablas se guardan en formato <b>Delta Parquet</b>, así que cualquier motor (Spark, T-SQL, KQL, Power BI) lee la misma copia.</li>
+<li><b>Dominios:</b> agrupan workspaces por área de negocio (Finanzas, Riesgos…) para delegar el gobierno.</li>
+</ul>
+<h3>Los items que más salen en el examen</h3>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Para qué</th><th>Lenguaje</th></tr></thead><tbody>
+<tr><td>Lakehouse</td><td>Archivos y tablas Delta; datos estructurados y semiestructurados</td><td>PySpark, Spark SQL (y T-SQL de solo lectura)</td></tr>
+<tr><td>Warehouse</td><td>Data warehouse relacional con DML completo y transacciones</td><td>T-SQL</td></tr>
+<tr><td>Eventhouse / base KQL</td><td>Telemetría, logs y series de tiempo en streaming</td><td>KQL</td></tr>
+<tr><td>Notebook</td><td>Transformación con código</td><td>PySpark, Scala, Spark SQL, R</td></tr>
+<tr><td>Pipeline</td><td>Orquestar y copiar datos a escala</td><td>Bajo código + expresiones</td></tr>
+<tr><td>Dataflow Gen2</td><td>Transformación sin código</td><td>Power Query (M)</td></tr>
+<tr><td>Eventstream</td><td>Capturar y enrutar eventos en tiempo real</td><td>Sin código</td></tr>
+<tr><td>Modelo semántico</td><td>Capa de negocio para Power BI</td><td>DAX</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trampa de examen</b>Cada lakehouse crea automáticamente un <i>SQL analytics endpoint</i>. Sirve para consultar con T-SQL, pero es de <b>solo lectura</b>: no admite INSERT, UPDATE ni DELETE.</div>`},
+{id:"700-1-2",e:"700",d:0,t:"Spark en el workspace",min:5,h:`
+<h3>Pools</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Starter pool</th><th>Custom pool</th></tr></thead><tbody>
+<tr><td>Arranque</td><td>Segundos: ya está precalentado</td><td>Minutos: aprovisiona nodos</td></tr>
+<tr><td>Configuración</td><td>Estándar (nodos medianos)</td><td>Eliges el tamaño de nodo, el autoescalado y la asignación dinámica de ejecutores</td></tr>
+<tr><td>Cuándo</td><td>Desarrollo y cargas típicas</td><td>Cargas pesadas o con requisitos de memoria</td></tr>
+</tbody></table></div>
+<h3>Environments</h3>
+<p>Un <b>environment</b> agrupa la versión del runtime de Spark, las librerías (PyPI, Conda o .whl propias) y las propiedades de Spark. Lo asignas a un notebook o lo defines como predeterminado del workspace (<i>Workspace settings → Data Engineering/Science → Spark settings</i>).</p>
+<h3>Para ahorrar tiempo y CU</h3>
+<ul>
+<li><b>Modo de alta concurrencia:</b> varios notebooks del mismo usuario comparten una sesión, sin pagar varios arranques. También existe para pipelines que ejecutan notebooks.</li>
+<li><b>Native execution engine:</b> ejecuta consultas de Spark en un motor vectorizado (C++) sin cambiar el código.</li>
+<li><b>Autotune:</b> ajusta automáticamente algunas configuraciones de Spark, como las particiones de shuffle.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>Si piden «arranque en segundos sin configurar nada», la respuesta es el starter pool. Si piden «librerías específicas para todo el equipo», es un environment predeterminado del workspace.</div>`},
+{id:"700-1-3",e:"700",d:0,t:"Ciclo de vida: Git y deployment pipelines",min:6,h:`
+<h3>Integración con Git</h3>
+<ul>
+<li>Funciona con <b>Azure DevOps</b> y <b>GitHub</b>. Se conecta <b>a nivel de workspace</b>, a una rama y una carpeta.</li>
+<li><b>Commit</b> sube los cambios del workspace al repositorio; <b>Update</b> trae los cambios del repositorio al workspace.</li>
+<li>Patrón típico: cada desarrollador trabaja en su propio workspace conectado a una rama de feature, y luego hace un pull request a <code>main</code>.</li>
+<li>Se guardan las definiciones de los items (notebooks, pipelines, informes, modelos…), no los datos.</li>
+</ul>
+<h3>Database projects</h3>
+<p>Un <b>SQL database project</b> (.sqlproj) guarda el esquema del warehouse (tablas, vistas, procedimientos) como código. Se compila en un <b>DACPAC</b> que se despliega en otro entorno. Es la forma de aplicar CI/CD al esquema del warehouse.</p>
+<h3>Deployment pipelines</h3>
+<ul>
+<li>Etapas (Desarrollo → Prueba → Producción), cada una con su workspace.</li>
+<li>Al desplegar, comparan las etapas y copian solo lo que cambió.</li>
+<li><b>Deployment rules:</b> cambian por etapa la fuente de datos o el valor de un parámetro, por ejemplo para que Producción apunte al lakehouse de Producción.</li>
+<li>Se pueden automatizar con las APIs REST de Fabric.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>Git versiona, los deployment pipelines promueven entre entornos y las deployment rules cambian conexiones. Fíjate cuál de las tres cosas pide la pregunta.</div>`},
+{id:"700-1-4",e:"700",d:0,t:"Seguridad y gobierno",min:8,h:`
+<h3>Roles del workspace</h3>
+<div class="scroll"><table><thead><tr><th>Rol</th><th>Puede</th></tr></thead><tbody>
+<tr><td>Admin</td><td>Todo, incluido administrar el workspace y eliminarlo</td></tr>
+<tr><td>Member</td><td>Lo de Contributor, más compartir items y agregar Members, Contributors y Viewers</td></tr>
+<tr><td>Contributor</td><td>Crear, editar y eliminar contenido</td></tr>
+<tr><td>Viewer</td><td>Ver y leer; en el warehouse, consultar con SQL</td></tr>
+</tbody></table></div>
+<h3>Permisos a nivel de item</h3>
+<p>Para dar acceso a un solo item sin rol en el workspace, lo compartes con estos permisos: <b>Read</b> (conectarse), <b>ReadData</b> (leer con SQL), <b>ReadAll</b> (leer los archivos en OneLake, por ejemplo con Spark) y <b>Build</b> (crear informes sobre el modelo semántico).</p>
+<h3>Seguridad granular en el warehouse (T-SQL)</h3>
+<pre><code>-- RLS: cada vendedor ve solo sus filas
+CREATE FUNCTION seg.fn_filtro(@vendedor AS varchar(100))
+RETURNS TABLE WITH SCHEMABINDING
+AS RETURN SELECT 1 AS ok WHERE @vendedor = USER_NAME();
+
+CREATE SECURITY POLICY seg.politica_ventas
+ADD FILTER PREDICATE seg.fn_filtro(vendedor) ON dbo.Ventas
+WITH (STATE = ON);
+
+-- CLS: solo algunas columnas
+GRANT SELECT ON dbo.Clientes (id, nombre, ciudad) TO [analistas];
+
+-- DDM: enmascarar el correo
+ALTER TABLE dbo.Clientes
+ALTER COLUMN correo ADD MASKED WITH (FUNCTION = 'email()');
+GRANT UNMASK TO [cumplimiento];</code></pre>
+<p>Funciones de enmascaramiento: <code>default()</code>, <code>email()</code>, <code>random(a,b)</code> y <code>partial(prefijo,"relleno",sufijo)</code>. El enmascaramiento solo oculta el dato al mostrarlo: no cifra nada.</p>
+<h3>Gobierno</h3>
+<ul>
+<li><b>Etiquetas de confidencialidad</b> (Microsoft Purview Information Protection): clasifican items y viajan con las exportaciones.</li>
+<li><b>Endoso:</b> Promoted (cualquiera con permiso de escritura), Certified y Master data (solo los autorizados por el administrador).</li>
+<li><b>OneLake security / roles de acceso a datos:</b> definen sobre carpetas y tablas del lakehouse quién lee qué.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>«Menor privilegio para crear y editar» es Contributor, no Member. «Consultar con SQL sin rol en el workspace» es compartir con ReadData.</div>`},
+{id:"700-1-5",e:"700",d:0,t:"Orquestación: pipelines y notebooks",min:7,h:`
+<h3>¿Pipeline, notebook o dataflow?</h3>
+<div class="scroll"><table><thead><tr><th>Necesidad</th><th>Herramienta</th></tr></thead><tbody>
+<tr><td>Copiar muchas tablas y orquestar pasos, con poco código</td><td>Pipeline</td></tr>
+<tr><td>Transformar con lógica compleja, librerías de Python o grandes volúmenes</td><td>Notebook</td></tr>
+<tr><td>Transformar sin código, para usuarios de negocio</td><td>Dataflow Gen2</td></tr>
+<tr><td>Copia simple y recurrente (completa o incremental) sin armar un pipeline</td><td>Copy job</td></tr>
+</tbody></table></div>
+<h3>Actividades clave de un pipeline</h3>
+<p><b>Copy data</b>, <b>Notebook</b>, <b>Dataflow</b>, <b>Lookup</b> (lee una consulta o archivo), <b>ForEach</b> (itera una lista), <b>If condition</b>, <b>Until</b>, <b>Wait</b>, <b>Set variable</b>, <b>Invoke pipeline</b>, <b>Stored procedure</b> y <b>Script</b>. Las dependencias entre actividades pueden ser <i>On success</i>, <i>On failure</i>, <i>On completion</i> u <i>On skip</i>.</p>
+<h3>Expresiones</h3>
+<pre><code>@pipeline().parameters.fecha_corte
+@activity('Lookup1').output.value        -- la lista que recorre el ForEach
+@item().nombre_tabla                     -- elemento actual dentro del ForEach
+@concat('raw/', formatDateTime(utcNow(), 'yyyy/MM/dd'))
+@variables('contador')</code></pre>
+<h3>Triggers</h3>
+<ul><li><b>Programado</b> (schedule).</li><li><b>Por evento</b>: por ejemplo, cuando se crea un archivo en Azure Blob Storage (se configura desde el Real-Time hub o con Activator).</li></ul>
+<h3>Notebooks parametrizados</h3>
+<p>Marca una celda como <b>celda de parámetros</b>: el pipeline sobrescribe esos valores al ejecutarlo. Para encadenar notebooks:</p>
+<pre><code>notebookutils.notebook.run("nb_limpieza", 600, {"fecha": "2026-12-01"})
+notebookutils.notebook.runMultiple(dag)   # varios notebooks con dependencias</code></pre>
+<div class="trap"><b>Trampa de examen</b>Lookup devuelve <code>output.firstRow</code> si marcas «First row only», y <code>output.value</code> si no. ForEach necesita <code>output.value</code>.</div>`},
+/* ---------------- DP-700 · Ingesta y transformación ---------------- */
+{id:"700-2-1",e:"700",d:1,t:"Elegir dónde guardar los datos",min:5,h:`
+<div class="scroll"><table><thead><tr><th>Si la pregunta dice…</th><th>Elige</th></tr></thead><tbody>
+<tr><td>Equipo de T-SQL, transacciones multitabla, DML completo</td><td>Warehouse</td></tr>
+<tr><td>Spark/Python, archivos semiestructurados (JSON, imágenes), ciencia de datos</td><td>Lakehouse</td></tr>
+<tr><td>Telemetría, logs, IoT, consultas por tiempo casi en tiempo real</td><td>Eventhouse (KQL)</td></tr>
+<tr><td>Réplica casi en tiempo real de una base operacional</td><td>Base reflejada (mirroring)</td></tr>
+<tr><td>Usar datos de S3/ADLS/GCS sin copiarlos</td><td>Shortcut en el lakehouse</td></tr>
+</tbody></table></div>
+<h3>Arquitectura medallón</h3>
+<p><b>Bronze</b> guarda los datos crudos tal como llegan. <b>Silver</b> los guarda limpios, sin duplicados, tipados y conformados. <b>Gold</b> tiene el modelo dimensional listo para el negocio. Es común un lakehouse por capa, y a veces un warehouse para Gold.</p>
+<div class="trap"><b>Trampa de examen</b>Si el escenario pide escribir con T-SQL, el SQL analytics endpoint del lakehouse no sirve: hace falta un warehouse.</div>`},
+{id:"700-2-2",e:"700",d:1,t:"Cargas completas, incrementales y SCD",min:7,h:`
+<h3>Completa o incremental</h3>
+<ul>
+<li><b>Completa:</b> truncar y recargar todo. Es simple, pero cara con volúmenes grandes.</li>
+<li><b>Incremental con watermark:</b> guardas el último valor cargado de una columna de fecha o ID y en la siguiente ejecución solo traes lo posterior.</li>
+<li><b>CDC (change data capture):</b> el origen informa las inserciones, actualizaciones y eliminaciones. El mirroring y Copy job aprovechan esto en orígenes compatibles.</li>
+</ul>
+<h3>Dimensiones lentamente cambiantes (SCD)</h3>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Qué hace</th><th>Historial</th></tr></thead><tbody>
+<tr><td>0</td><td>Nunca cambia el valor</td><td>No aplica</td></tr>
+<tr><td>1</td><td>Sobrescribe</td><td>No</td></tr>
+<tr><td>2</td><td>Nueva fila por versión, con fecha_desde, fecha_hasta y es_actual</td><td>Completo</td></tr>
+<tr><td>3</td><td>Columna con el valor anterior</td><td>Solo el anterior</td></tr>
+</tbody></table></div>
+<h3>Upsert con MERGE (Delta / Spark SQL)</h3>
+<pre><code>MERGE INTO silver.clientes AS d
+USING staging.clientes AS o
+ON d.id_cliente = o.id_cliente
+WHEN MATCHED AND d.hash <> o.hash THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;</code></pre>
+<p>En el warehouse, T-SQL también admite <code>MERGE</code>, y las cargas desde archivos se hacen con <code>COPY INTO</code> o con <code>CREATE TABLE AS SELECT</code> (CTAS).</p>
+<div class="trap"><b>Trampa de examen</b>«Conservar el historial de cambios» es SCD tipo 2. «Solo el valor actual» es tipo 1.</div>`},
+{id:"700-2-3",e:"700",d:1,t:"Herramientas de ingesta",min:6,h:`
+<ul>
+<li><b>Shortcut:</b> un puntero desde OneLake a datos externos (ADLS Gen2, Amazon S3, Google Cloud Storage, Dataverse u otro lakehouse). No copia nada: los datos se leen donde están.</li>
+<li><b>Mirroring:</b> replica de forma continua una base (Azure SQL Database, Azure SQL Managed Instance, Cosmos DB, Snowflake…) en tablas Delta de OneLake, casi en tiempo real.</li>
+<li><b>Copy job:</b> copia programada, completa o incremental, sin construir un pipeline.</li>
+<li><b>Pipeline con Copy activity:</b> el caballo de batalla para mover datos a escala. Con un ForEach copias cientos de tablas.</li>
+<li><b>Dataflow Gen2:</b> Power Query en el servicio, con destino en un lakehouse, un warehouse u otros.</li>
+<li><b>Notebook:</b> lees con Spark (<code>spark.read</code>) desde archivos, APIs o JDBC.</li>
+<li><b>On-premises data gateway:</b> necesario para llegar a orígenes de la red local desde pipelines y dataflows.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>Shortcut = sin copia. Mirroring = copia continua y administrada. Si la pregunta insiste en «sin duplicar datos», es un shortcut.</div>`},
+{id:"700-2-4",e:"700",d:1,t:"Transformar con PySpark, SQL y KQL",min:8,h:`
+<h3>PySpark esencial</h3>
+<pre><code>df = spark.read.format("csv").option("header", True).load("Files/raw/ventas/")
+df = (df.dropDuplicates(["id_venta"])            # duplicados por llave
+        .fillna({"descuento": 0})                # nulos
+        .withColumn("fecha", F.to_date("fecha"))
+        .filter(F.col("importe") > 0))
+dim = spark.table("silver.productos")
+df = df.join(F.broadcast(dim), "id_producto", "left")
+df.write.format("delta").mode("append").partitionBy("anio").saveAsTable("silver.ventas")</code></pre>
+<ul>
+<li><code>distinct()</code> compara todas las columnas; <code>dropDuplicates([...])</code>, solo las que indiques.</li>
+<li><code>dropna()</code> elimina filas con nulos; <code>fillna()</code> los reemplaza.</li>
+<li>Modos de escritura: <code>append</code>, <code>overwrite</code>, <code>error</code> e <code>ignore</code>.</li>
+</ul>
+<h3>Quedarte con la versión más reciente (SQL)</h3>
+<pre><code>WITH x AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY id_cliente ORDER BY fecha_mod DESC) AS rn
+  FROM staging.clientes)
+SELECT * FROM x WHERE rn = 1;</code></pre>
+<h3>KQL en 6 operadores</h3>
+<pre><code>Telemetria
+| where Timestamp > ago(1h) and Temperatura > 80
+| extend Fahrenheit = Temperatura * 9 / 5 + 32
+| summarize Promedio = avg(Temperatura), N = count() by Sensor, bin(Timestamp, 5m)
+| top 10 by Promedio desc
+| project Sensor, Timestamp, Promedio</code></pre>
+<div class="trap"><b>Trampa de examen</b><code>take 10</code> trae 10 filas cualesquiera; <code>top 10 by x</code> las ordena. En KQL, <code>project</code> equivale a SELECT y <code>where</code> a WHERE.</div>`},
+{id:"700-2-5",e:"700",d:1,t:"Streaming y ventanas",min:7,h:`
+<h3>Motores de streaming</h3>
+<ul>
+<li><b>Eventstream:</b> sin código. Toma eventos de Event Hubs, IoT Hub, CDC de bases, Kafka o apps propias; los transforma (filtrar, agregar, agrupar por ventana) y los envía a un eventhouse, un lakehouse, Activator u otros destinos.</li>
+<li><b>Spark structured streaming:</b> con código, para lógica compleja; escribe en Delta.</li>
+<li><b>Eventhouse con KQL:</b> ingesta y consulta casi en tiempo real; con <i>update policies</i> transformas al ingerir y con <i>materialized views</i> mantienes agregados.</li>
+</ul>
+<h3>Structured streaming</h3>
+<pre><code>(spark.readStream.table("bronze.eventos")
+   .withWatermark("eventTime", "10 minutes")      # tolera 10 min de retraso
+   .groupBy(F.window("eventTime", "5 minutes"), "sensor").count()
+   .writeStream.format("delta")
+   .option("checkpointLocation", "Files/chk/eventos")   # obligatorio para recuperarse
+   .outputMode("append")
+   .toTable("silver.eventos_5min"))</code></pre>
+<h3>Tipos de ventana</h3>
+<div class="scroll"><table><thead><tr><th>Ventana</th><th>Cómo es</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Tumbling</td><td>Tamaño fijo, sin solape, contiguas</td><td>Conteo cada 5 minutos</td></tr>
+<tr><td>Hopping</td><td>Tamaño fijo que avanza un salto menor, con solape</td><td>Promedio de 10 min recalculado cada minuto</td></tr>
+<tr><td>Sliding</td><td>Se evalúa cuando entra o sale un evento</td><td>Alertar si hay más de 3 fallos en 5 min</td></tr>
+<tr><td>Session</td><td>Se cierra tras un tiempo sin eventos</td><td>Sesiones de clics de un usuario</td></tr>
+<tr><td>Snapshot</td><td>Agrupa los eventos con el mismo timestamp</td><td>Lecturas simultáneas</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trampa de examen</b>«Datos que llegan tarde» = watermark. «Recuperarse tras un fallo sin duplicar» = checkpoint. En KQL, <code>bin()</code> es la ventana tumbling.</div>`},
+/* ---------------- DP-700 · Monitoreo y optimización ---------------- */
+{id:"700-3-1",e:"700",d:2,t:"Monitorear y alertar",min:5,h:`
+<div class="scroll"><table><thead><tr><th>Quiero ver…</th><th>Herramienta</th></tr></thead><tbody>
+<tr><td>El estado de pipelines, notebooks, dataflows y refreshes</td><td>Monitoring hub</td></tr>
+<tr><td>El consumo de CU, el smoothing y el throttling de la capacidad</td><td>Microsoft Fabric Capacity Metrics app</td></tr>
+<tr><td>Las consultas lentas o frecuentes del warehouse</td><td>Vistas <code>queryinsights.*</code></td></tr>
+<tr><td>Los logs detallados de un workspace, consultables con KQL</td><td>Workspace monitoring (eventhouse de monitoreo)</td></tr>
+<tr><td>El historial de refresh del modelo semántico</td><td>Configuración del modelo / Monitoring hub</td></tr>
+<tr><td>Un aviso cuando un dato cumple una condición</td><td>Activator</td></tr>
+</tbody></table></div>
+<p><b>Activator</b> vigila streams, informes de Power BI o eventos de Fabric y dispara acciones: correo, mensaje de Teams o ejecutar un pipeline o un notebook.</p>
+<div class="trap"><b>Trampa de examen</b>«La capacidad está saturada, ¿qué item consume más?» se responde con la Capacity Metrics app, no con el Monitoring hub.</div>`},
+{id:"700-3-2",e:"700",d:2,t:"Resolver errores",min:5,h:`
+<div class="scroll"><table><thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Copy activity falla por cortes de red pasajeros</td><td>Configurar retry y el intervalo de reintento</td></tr>
+<tr><td>El pipeline debe avisar o limpiar si un paso falla</td><td>Usar la dependencia <i>On failure</i> hacia una actividad de manejo de errores</td></tr>
+<tr><td>Notebook con OutOfMemory en el driver</td><td>Evitar <code>collect()</code> o <code>toPandas()</code> sobre datos grandes; filtrar o agregar antes</td></tr>
+<tr><td>Notebook lento con mucho shuffle</td><td>Usar un broadcast join para la tabla pequeña y revisar el particionado</td></tr>
+<tr><td>Dataflow Gen2 lento o que falla</td><td>Revisar el query folding, el staging y el gateway; ver el historial de refresh</td></tr>
+<tr><td>Eventstream sin datos en el destino</td><td>Revisar el formato de los eventos, el mapeo de columnas y el estado de la fuente</td></tr>
+<tr><td>Consulta T-SQL con un mal plan</td><td>Actualizar o crear estadísticas y revisar los tipos de dato</td></tr>
+</tbody></table></div>`},
+{id:"700-3-3",e:"700",d:2,t:"Optimizar tablas Delta",min:6,h:`
+<ul>
+<li><b>Problema de archivos pequeños:</b> muchas escrituras pequeñas dejan miles de archivos y las lecturas se vuelven lentas.</li>
+<li><b>OPTIMIZE:</b> compacta los archivos pequeños en archivos grandes (bin-packing).</li>
+<li><b>V-Order:</b> optimización de escritura propia de Fabric (ordenación y compresión) que acelera la lectura en Power BI, SQL y Spark.</li>
+<li><b>Z-Order:</b> agrupa físicamente los datos por las columnas que más filtras.</li>
+<li><b>VACUUM:</b> elimina los archivos que la tabla ya no referencia y que superan la retención (<b>7 días por defecto</b>). Limita el time travel.</li>
+<li><b>Optimize write / auto compaction:</b> configuraciones que reducen los archivos pequeños al escribir.</li>
+<li><b>Particionado:</b> solo por columnas de cardinalidad baja (año, mes). Particionar por ID crea más archivos pequeños.</li>
+</ul>
+<pre><code>OPTIMIZE silver.ventas ZORDER BY (id_cliente) VORDER;
+VACUUM silver.ventas RETAIN 168 HOURS;
+DESCRIBE HISTORY silver.ventas;</code></pre>
+<p>Estas operaciones también se pueden lanzar sin código desde el lakehouse: <i>Maintenance</i> en el menú de la tabla.</p>
+<div class="trap"><b>Trampa de examen</b>OPTIMIZE compacta; VACUUM borra. Si la pregunta habla de lecturas lentas por muchos archivos, es OPTIMIZE.</div>`},
+{id:"700-3-4",e:"700",d:2,t:"Rendimiento de Spark, warehouse y eventhouse",min:6,h:`
+<h3>Spark</h3>
+<ul>
+<li><b>Broadcast join</b> cuando una tabla es pequeña.</li>
+<li><b>cache()</b> o <b>persist()</b> si reutilizas un DataFrame varias veces.</li>
+<li>Adaptive Query Execution (activo por defecto) ajusta los joins y particiones en ejecución.</li>
+<li>Native execution engine para acelerar sin cambiar el código.</li>
+</ul>
+<h3>Warehouse</h3>
+<ul>
+<li>Las <b>estadísticas</b> se crean automáticamente, pero después de cargas grandes conviene actualizarlas (<code>UPDATE STATISTICS</code>).</li>
+<li>Usa tipos de dato precisos: <code>varchar(50)</code> en vez de <code>varchar(8000)</code>, y <code>date</code> si no necesitas la hora.</li>
+<li>Para encontrar las consultas problemáticas: <code>queryinsights.long_running_queries</code> y <code>frequently_run_queries</code>.</li>
+</ul>
+<h3>Eventhouse</h3>
+<ul>
+<li><b>Caching policy:</b> qué periodo queda en caché caliente (SSD/memoria) para consultas rápidas.</li>
+<li><b>Retention policy:</b> cuánto tiempo se conservan los datos.</li>
+<li><b>Materialized views</b> para agregados que se consultan mucho; <b>update policies</b> para transformar al ingerir.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>«Rápido para los últimos 30 días, pero guardar un año» = caching policy de 30 días + retention policy de 365.</div>`},
+/* ---------------- DP-600 · Mantener la solución ---------------- */
+{id:"600-1-1",e:"600",d:0,t:"Seguridad del modelo semántico",min:6,h:`
+<p>La seguridad del workspace y de los items es la misma que en DP-700 (roles Admin, Member, Contributor y Viewer, y compartir items). En DP-600 se suma la seguridad <b>dentro</b> del modelo semántico.</p>
+<h3>RLS: seguridad a nivel de fila</h3>
+<p>Creas un <b>rol</b> en el modelo con un filtro DAX sobre una tabla, y en el servicio asignas personas o grupos a ese rol.</p>
+<pre><code>-- Filtro estático en la tabla Region
+[Pais] = "Perú"
+
+-- Filtro dinámico: cada usuario ve lo suyo
+[CorreoVendedor] = USERPRINCIPALNAME()</code></pre>
+<p>El filtro se propaga por las relaciones, igual que un filtro normal. Los Admin, Member y Contributor del workspace <b>no</b> quedan sujetos a la RLS: solo se aplica a quienes solo pueden ver (Viewer o acceso compartido).</p>
+<h3>OLS: seguridad a nivel de objeto</h3>
+<p>Oculta tablas o columnas completas a un rol, como si no existieran. Se configura con herramientas externas (Tabular Editor) a través del endpoint XMLA.</p>
+<h3>Permiso Build</h3>
+<p>Permite crear informes nuevos sobre un modelo semántico sin poder editarlo.</p>
+<div class="trap"><b>Trampa de examen</b>«No deben ver que la tabla existe» = OLS. «Solo ven sus filas» = RLS. Probar la RLS en Desktop: <i>Ver como rol</i>.</div>`},
+{id:"600-1-2",e:"600",d:0,t:"Ciclo de vida en Power BI",min:6,h:`
+<h3>Formatos de archivo</h3>
+<div class="scroll"><table><thead><tr><th>Archivo</th><th>Contiene</th><th>Uso</th></tr></thead><tbody>
+<tr><td>.pbix</td><td>Informe, modelo y datos</td><td>El archivo clásico, binario</td></tr>
+<tr><td>.pbip</td><td>Informe y modelo como carpetas de texto (TMDL/PBIR)</td><td>Control de versiones con Git</td></tr>
+<tr><td>.pbit</td><td>Plantilla: informe y modelo, sin datos</td><td>Reutilizar un diseño</td></tr>
+<tr><td>.pbids</td><td>Solo la conexión al origen</td><td>Arrancar Desktop ya conectado</td></tr>
+</tbody></table></div>
+<h3>Herramientas</h3>
+<ul>
+<li><b>Git integration</b> y <b>deployment pipelines</b> funcionan igual que en DP-700.</li>
+<li><b>Endpoint XMLA</b> en lectura y escritura (se habilita en la configuración de la capacidad) para administrar modelos con Tabular Editor, SSMS o ALM Toolkit.</li>
+<li><b>Análisis de impacto y vista de linaje:</b> antes de cambiar algo, muestran qué items dependen de él.</li>
+</ul>
+<div class="trap"><b>Trampa de examen</b>«Comparar cambios del modelo en Git» = .pbip. «Repartir una plantilla sin datos» = .pbit. «Solo la conexión» = .pbids.</div>`},
+/* ---------------- DP-600 · Preparar los datos ---------------- */
+{id:"600-2-1",e:"600",d:1,t:"Obtener y descubrir datos",min:5,h:`
+<ul>
+<li><b>OneLake catalog:</b> buscar y explorar los lakehouses, warehouses, modelos y más a los que tienes acceso.</li>
+<li><b>Real-Time hub:</b> catálogo de streams y eventos (eventstreams, eventos de Azure y de Fabric).</li>
+<li><b>Conexiones y gateways:</b> para orígenes locales hace falta el on-premises data gateway; para redes virtuales de Azure, el VNet data gateway.</li>
+<li><b>OneLake availability del eventhouse:</b> expone las tablas KQL como Delta en OneLake, para leerlas desde Spark, SQL o Direct Lake.</li>
+<li><b>Integración de OneLake del modelo semántico:</b> exporta las tablas de un modelo Import a OneLake como Delta.</li>
+</ul>
+<h3>Elegir el almacén (resumen)</h3>
+<p>Lakehouse para Spark y archivos; warehouse para T-SQL con escritura; eventhouse para tiempo real con KQL. Los tres guardan los datos en OneLake.</p>`},
+{id:"600-2-2",e:"600",d:1,t:"Modelado dimensional",min:7,h:`
+<h3>Esquema estrella</h3>
+<p>Una <b>tabla de hechos</b> en el centro, con medidas numéricas y llaves foráneas, rodeada de <b>dimensiones</b> descriptivas (Fecha, Cliente, Producto). Es el diseño que mejor rinde en Power BI.</p>
+<h3>Tipos de tabla de hechos</h3>
+<ul>
+<li><b>Transaccional:</b> una fila por evento (cada venta).</li>
+<li><b>Snapshot periódico:</b> el estado en cada periodo (el saldo al cierre de mes).</li>
+<li><b>Snapshot acumulativo:</b> un proceso con hitos (pedido → envío → entrega).</li>
+<li><b>Sin hechos:</b> registra que algo ocurrió (asistencia).</li>
+</ul>
+<h3>Dimensiones</h3>
+<ul>
+<li><b>Llave sustituta</b> (entero propio del warehouse) en lugar de la llave del sistema origen: permite SCD tipo 2 y aísla el modelo de cambios en el origen.</li>
+<li><b>Desnormalizar:</b> aplanar copos de nieve (Producto → Subcategoría → Categoría) en una sola dimensión.</li>
+<li><b>Dimensión de fecha</b> completa y marcada como tabla de fechas, para que funcione la inteligencia de tiempo.</li>
+<li><b>Role-playing:</b> la misma dimensión Fecha para fecha de pedido y de envío, con una relación activa y otras inactivas.</li>
+</ul>
+<h3>Transformaciones típicas</h3>
+<p>Crear vistas, funciones y procedimientos en el warehouse; agregar al grano necesario; unir y hacer merge; quitar duplicados; tratar nulos y datos faltantes; convertir tipos de dato; filtrar.</p>
+<div class="trap"><b>Trampa de examen</b>Las medidas van en los hechos y los atributos para filtrar, en las dimensiones. Si una dimensión se divide en varias tablas encadenadas, la respuesta suele ser desnormalizar.</div>`},
+{id:"600-2-3",e:"600",d:1,t:"Consultar con SQL, KQL y DAX",min:7,h:`
+<h3>SQL que conviene dominar</h3>
+<pre><code>-- Acumulado y ranking con funciones de ventana
+SELECT cliente, fecha, importe,
+       SUM(importe) OVER (PARTITION BY cliente ORDER BY fecha) AS acumulado,
+       RANK() OVER (ORDER BY importe DESC) AS puesto
+FROM gold.fact_ventas;</code></pre>
+<p>El <b>editor visual de consultas</b> del warehouse arma estas consultas sin código, con pasos tipo Power Query.</p>
+<h3>KQL</h3>
+<pre><code>Ventas
+| where Fecha >= datetime(2026-01-01)
+| summarize Total = sum(Importe) by Region
+| order by Total desc</code></pre>
+<h3>DAX query view</h3>
+<p>En Power BI Desktop puedes ejecutar consultas DAX que devuelven tablas:</p>
+<pre><code>EVALUATE
+SUMMARIZECOLUMNS(
+    'Fecha'[Año],
+    'Producto'[Categoría],
+    "Ventas", [Total Ventas]
+)
+ORDER BY 'Fecha'[Año]</code></pre>
+<div class="trap"><b>Trampa de examen</b>Toda consulta DAX que devuelve una tabla empieza con <code>EVALUATE</code>. En KQL, el orden de los operadores importa: filtra con <code>where</code> antes de agregar.</div>`},
+/* ---------------- DP-600 · Modelos semánticos ---------------- */
+{id:"600-3-1",e:"600",d:2,t:"Modos de almacenamiento y Direct Lake",min:8,h:`
+<div class="scroll"><table><thead><tr><th>Modo</th><th>Cómo funciona</th><th>Ventaja</th><th>Costo</th></tr></thead><tbody>
+<tr><td>Import</td><td>Copia comprimida en memoria (VertiPaq)</td><td>El más rápido, DAX completo</td><td>Hay que refrescar; los datos se duplican</td></tr>
+<tr><td>DirectQuery</td><td>Envía consultas al origen en cada visual</td><td>Datos en vivo</td><td>Más lento y depende del origen</td></tr>
+<tr><td>Dual</td><td>Actúa como Import o como DirectQuery según la consulta</td><td>Ideal para dimensiones en modelos compuestos</td><td>—</td></tr>
+<tr><td>Direct Lake</td><td>Carga a memoria las columnas Delta de OneLake bajo demanda</td><td>Rendimiento parecido a Import, sin copiar datos</td><td>Límites (guardrails) según el SKU</td></tr>
+</tbody></table></div>
+<h3>Dos sabores de Direct Lake</h3>
+<ul>
+<li><b>Direct Lake on SQL endpoint:</b> usa el SQL analytics endpoint. Si encuentra vistas, RLS definida en SQL o supera los guardrails, hace <b>fallback a DirectQuery</b>.</li>
+<li><b>Direct Lake on OneLake:</b> lee las tablas Delta directamente de OneLake (puede combinar varios items) y no tiene fallback a DirectQuery.</li>
+</ul>
+<p>La propiedad <b>DirectLakeBehavior</b> controla el fallback: <i>Automatic</i> (lo permite), <i>DirectLakeOnly</i> (no lo permite y falla) o <i>DirectQueryOnly</i>.</p>
+<h3>Refresh en Direct Lake = framing</h3>
+<p>Un refresh no vuelve a copiar datos: solo actualiza los metadatos para apuntar a la versión más reciente de las tablas Delta. Es rápido y barato. Con las actualizaciones automáticas activadas, el modelo sigue solo los cambios de la tabla.</p>
+<div class="trap"><b>Trampa de examen</b>«Datos enormes en OneLake, rendimiento de Import, sin copiar» = Direct Lake. «Que nunca use DirectQuery» = DirectLakeOnly.</div>`},
+{id:"600-3-2",e:"600",d:2,t:"Relaciones y DAX esencial",min:9,h:`
+<h3>Relaciones</h3>
+<ul>
+<li>Lo ideal es uno a muchos, con filtro en una sola dirección (de la dimensión hacia los hechos).</li>
+<li><b>Muchos a muchos:</b> resuélvelo con una <b>tabla puente</b>; los filtros bidireccionales en todo el modelo causan ambigüedad y lentitud.</li>
+<li><b>Relaciones inactivas:</b> se activan dentro de una medida con <code>USERELATIONSHIP</code>.</li>
+</ul>
+<h3>Contextos</h3>
+<p>El <b>contexto de filtro</b> viene de los slicers, las filas y columnas del visual y los filtros. El <b>contexto de fila</b> existe en columnas calculadas e iteradores. <code>CALCULATE</code> modifica el contexto de filtro y, dentro de un iterador, convierte el contexto de fila en filtro (<b>transición de contexto</b>).</p>
+<pre><code>Margen % =
+VAR Ventas = SUM ( Ventas[Importe] )
+VAR Costo  = SUMX ( Ventas, Ventas[Cantidad] * RELATED ( Producto[Costo] ) )
+RETURN DIVIDE ( Ventas - Costo, Ventas )
+
+Ventas Envío = CALCULATE ( [Total Ventas], USERELATIONSHIP ( Ventas[FechaEnvio], Fecha[Fecha] ) )
+
+Ventas YTD = TOTALYTD ( [Total Ventas], Fecha[Fecha] )
+
+Mes anterior =
+CALCULATE ( [Total Ventas],
+    OFFSET ( -1, ALLSELECTED ( Fecha[Año], Fecha[Mes] ), ORDERBY ( Fecha[Año], ASC, Fecha[Mes], ASC ) ) )</code></pre>
+<h3>Herramientas de reutilización</h3>
+<div class="scroll"><table><thead><tr><th>Necesidad</th><th>Herramienta</th></tr></thead><tbody>
+<tr><td>Aplicar YTD, año anterior, etc. a cualquier medida</td><td>Calculation group con <code>SELECTEDMEASURE()</code></td></tr>
+<tr><td>Que el usuario elija qué medida o columna ve el visual</td><td>Field parameters</td></tr>
+<tr><td>Formato que cambia según el contexto (moneda, %, K/M)</td><td>Dynamic format strings</td></tr>
+<tr><td>Comparar con la fila anterior, promedios móviles, rankings</td><td>OFFSET, WINDOW e INDEX</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trampa de examen</b>Usa <code>DIVIDE</code> en vez de «/» para evitar errores por división entre cero. <code>VAR</code> evalúa una vez y mejora la lectura.</div>`},
+{id:"600-3-3",e:"600",d:2,t:"Optimizar el modelo y los refresh",min:7,h:`
+<h3>Tamaño y compresión (VertiPaq)</h3>
+<ul>
+<li>VertiPaq comprime por valores distintos: la <b>cardinalidad</b> es lo que más pesa.</li>
+<li>Separa la fecha y la hora, quita los segundos, redondea decimales innecesarios y elimina las columnas que nadie usa.</li>
+<li>Prefiere medidas a columnas calculadas cuando el cálculo depende del contexto.</li>
+<li>Herramientas: <b>Performance Analyzer</b> (tiempo de DAX y de render por visual), <b>DAX Studio / VertiPaq Analyzer</b> (tamaño por columna) y el <b>Best Practice Analyzer</b> de Tabular Editor.</li>
+</ul>
+<h3>Refresh incremental</h3>
+<ol>
+<li>Crea en Power Query los parámetros <code>RangeStart</code> y <code>RangeEnd</code> de tipo <b>Fecha/Hora</b>.</li>
+<li>Filtra la tabla con ellos (el origen debe admitir query folding).</li>
+<li>Define la política: cuánto historial guardar y cuántos periodos refrescar. Opcional: datos en tiempo real con DirectQuery para el último periodo.</li>
+</ol>
+<h3>Modelos grandes</h3>
+<p>El <b>formato de almacenamiento de modelo grande</b> permite superar el límite de 10 GB en capacidades Premium y Fabric, y mejora las escrituras por XMLA.</p>
+<h3>Modelos compuestos</h3>
+<p>Combinan tablas Import y DirectQuery (o varios modelos). Las dimensiones compartidas van en modo <b>Dual</b>. Las <b>agregaciones</b> (tablas resumidas en Import) responden la mayoría de consultas sin ir al origen.</p>
+<div class="trap"><b>Trampa de examen</b>«El visual tarda: ¿es el DAX o el render?» = Performance Analyzer. «¿Qué columna pesa más?» = VertiPaq Analyzer.</div>`}
+];
+
+let TFL="700";
+function renderTeoria(){const S2=S.leidas||[];
+  $("#tSel").innerHTML=[["700","DP-700"],["600","DP-600"]].map(([k,t])=>`<button data-tf="${k}" aria-pressed="${TFL===k}">${t}</button>`).join("");
+  const L=TEORIA.filter(l=>l.e===TFL);const n=L.filter(l=>S2.includes(l.id)).length;
+  $("#tProg").textContent=`${n} de ${L.length} lecciones leídas`;$("#tProgBar").style.width=(100*n/L.length)+"%";
+  $("#tIdx").innerHTML=DOM[TFL].map((dn,d)=>`<div class="tdom"><h3>${esc(dn)} <span class="tag">${PESO[TFL][d]}</span></h3>${L.filter(l=>l.d===d).map(l=>`<a class="lsn" href="#t-${l.id}"><span>${esc(l.t)}</span><small>${S2.includes(l.id)?"✓ Leída":l.min+" min"}</small></a>`).join("")}</div>`).join("");}
+function renderLeccion(id){const i=TEORIA.findIndex(l=>l.id===id);if(i<0){location.hash="teoria";return;}const l=TEORIA[i];TFL=l.e;
+  const hermanas=TEORIA.filter(x=>x.e===l.e),k=hermanas.indexOf(l),prev=hermanas[k-1],next=hermanas[k+1];const leida=(S.leidas||[]).includes(l.id);
+  $("#lHead").innerHTML=`<a href="#teoria" class="back">‹ Teoría</a><span class="tag">DP-${l.e} · ${esc(DOM[l.e][l.d])}</span><span class="mut">${l.min} min de lectura</span>`;
+  $("#lTitle").textContent=l.t;$("#lBody").innerHTML=l.h;
+  $("#lFoot").innerHTML=`<button class="btn ${leida?"ghost":""}" id="lRead">${leida?"✓ Leída":"Marcar como leída"}</button><button class="btn ghost" id="lPlay" data-e="${l.e}" data-d="${l.d}">Practicar este dominio</button>
+   <div class="pn">${prev?`<a class="btn ghost" href="#t-${prev.id}">‹ ${esc(prev.t)}</a>`:"<span></span>"}${next?`<a class="btn ghost" href="#t-${next.id}">${esc(next.t)} ›</a>`:""}</div>`;}
+document.addEventListener("click",e=>{const tf=e.target.closest("#tSel button");if(tf){TFL=tf.dataset.tf;renderTeoria();}
+  if(e.target.closest("#lRead")){S.leidas=S.leidas||[];const id=location.hash.slice(3);if(!S.leidas.includes(id)){S.leidas.push(id);S.xp+=15;const d=hoy();if(!S.dias.includes(d))S.dias.push(d);save();hud();}renderLeccion(id);}
+  const lp=e.target.closest("#lPlay");if(lp)start("train",lp.dataset.e,+lp.dataset.d);});
+
 /* ======================= navegación y eventos ======================= */
-const VIEWS=["jugar","fichas","sesion1","temario","quiz"];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="jugar";if(v==="quiz"&&!G)v="jugar";
+const VIEWS=["jugar","teoria","leccion","fichas","sesion1","temario","quiz"];
+function route(){let v=location.hash.slice(1);let lid=null;if(v.startsWith("t-")){lid=v.slice(2);v="leccion";}else if(v==="leccion")v="teoria";if(!VIEWS.includes(v))v="jugar";if(v==="quiz"&&!G)v="jugar";
   if(v!=="quiz"&&G&&!G.done){clearInterval(tick);G=null;}
   for(const x of VIEWS)$("#v-"+x).hidden=x!==v;
   document.body.classList.toggle("inquiz",v==="quiz");
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="quiz"&&a.dataset.v==="jugar")));
-  if(v==="jugar")renderHome();if(v==="fichas")renderFichas();window.scrollTo(0,0);}
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="quiz"&&a.dataset.v==="jugar")||(v==="leccion"&&a.dataset.v==="teoria")));
+  if(v==="jugar")renderHome();if(v==="fichas")renderFichas();if(v==="teoria")renderTeoria();if(v==="leccion")renderLeccion(lid);window.scrollTo(0,0);}
 addEventListener("hashchange",route);
 $("#exSel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;EX=b.dataset.ex;document.querySelectorAll("#exSel button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
 $("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(b)start(b.dataset.m,EX,null);});
